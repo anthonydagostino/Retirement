@@ -1,0 +1,63 @@
+// Run with: node tests/calc.test.js
+const fs = require('fs'), vm = require('vm'), assert = require('assert'), path = require('path');
+const ctx = {}; vm.createContext(ctx);
+for (const f of ['constants.js', 'calc.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', f), 'utf8'), ctx);
+const Calc = vm.runInContext('Calc', ctx);
+const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b}`);
+
+// Social Security claiming factors (SSA formula)
+near(Calc.ssFactor(1964, 62), 0.70, 1e-9, 'FRA 67, claim 62');
+near(Calc.ssFactor(1964, 70), 1.24, 1e-9, 'FRA 67, claim 70');
+near(Calc.ssFactor(1959, 62), 0.70833, 1e-4, 'FRA 66y10m, claim 62');
+near(Calc.ssFactor(1959, 70), 1.25333, 1e-4, 'FRA 66y10m, claim 70');
+near(Calc.spousalFactor(1964, 62), 0.65, 1e-9, 'spousal at 62 with FRA 67: 65% of the half benefit = 32.5% of PIA');
+
+// NJ Realty Transfer Fee (standard and senior) and the 1% fee
+assert.strictEqual(Calc.realtyTransferFee(1200000, false), 11995, 'standard RTF on $1.2M');
+assert.strictEqual(Calc.realtyTransferFee(1200000, true), 3875, 'senior RTF on $1.2M');
+assert.strictEqual(Calc.realtyTransferFee(1000000, true), 2875, 'senior RTF on $1.0M');
+assert.strictEqual(Calc.mansionTax(1000000), 0, 'no 1% fee at exactly $1,000,000');
+assert.strictEqual(Calc.mansionTax(1000001), 10000.01, '1% of the whole price just over $1M');
+assert.strictEqual(Calc.mansionTax(1400000), 14000, '1% on $1.4M');
+
+// Federal tax: 65+ couple, $60k ordinary, $10k gains, $50k Social Security
+const fed = Calc.federalTax({ ordinary: 60000, ltcg: 10000, ss: 50000, ages: [66, 68], year: 2026 });
+assert.strictEqual(fed.taxableSS, 42500, '85% of SS taxable at this income');
+assert.strictEqual(fed.deduction, 32200 + 2 * 1650 + 12000, 'standard + 65 add-ons + senior bonus');
+near(fed.tax, 6104, 1, 'federal tax');
+// gains stay in the 0% bracket here
+const fedNoGain = Calc.federalTax({ ordinary: 60000, ltcg: 0, ss: 50000, ages: [66, 68], year: 2026 });
+assert.ok(fed.tax - fedNoGain.tax < 1000, 'the $10k of gains cost only the extra taxable SS, not 15%');
+// senior bonus gone after 2028
+const fed2029 = Calc.federalTax({ ordinary: 60000, ltcg: 0, ss: 50000, ages: [66, 68], year: 2029 });
+assert.strictEqual(fed2029.deduction, 32200 + 2 * 1650, 'no senior bonus after 2028');
+
+// State tax
+assert.strictEqual(Calc.stateTax('FL', { ordinary: 100000, ages: [65, 65] }), 0, 'Florida has no income tax');
+near(Calc.stateTax('NC', { ordinary: 100000, ltcg: 0, ages: [65, 65] }), (100000 - 25500) * 0.0399, 1, 'NC flat tax after deduction');
+const nj = Calc.stateTax('NJ', { ordinary: 90000, retirementIncome: 90000, ages: [65, 65] });
+assert.strictEqual(nj, 0, 'NJ: $90k of retirement income under $100k is fully excluded');
+const nj2 = Calc.stateTax('NJ', { ordinary: 160000, retirementIncome: 160000, ages: [65, 65] });
+assert.ok(nj2 > 5000, 'NJ: no exclusion above $150k');
+
+// Marketplace help: cliff at 400% of poverty level
+assert.strictEqual(Calc.acaSubsidy(90000, 30000), 0, 'no help above the cliff');
+assert.ok(Calc.acaSubsidy(60000, 30000) > 20000, 'substantial help under the cliff');
+
+// Whole-plan sanity
+const plan = { people: [{ name: 'Mom', birthdate: '1964-04-10', salary: 85000, ssMonthlyFRA: 2400, contributionAnnual: 8000 }, { name: 'Dad', birthdate: '1962-09-02', salary: 120000, ssMonthlyFRA: 3300, contributionAnnual: 12000 }],
+  accounts: [{ type: '401k', owner: 1, balance: 650000 }, { type: '401k', owner: 0, balance: 300000 }, { type: 'savings', owner: 2, balance: 60000 }, { type: 'brokerage', owner: 2, holdings: [{ symbol: 'VTI', shares: 300, price: 300 }] }],
+  house: { saleGuess: 1200000, mortgageBalance: 120000, purchasePrice: 350000, improvements: 80000, commissionPct: 5 },
+  spending: { essentialsMonthly: 5500, travelAnnual: 15000, dogAnnual: 2500 }, assumptions: { care: 'balanced' } };
+const sc = { retireDate: '2027-06', salePrice: 1200000, state: 'NC', newHomePrice: 550000, claimAge0: 67, claimAge1: 70 };
+const h = Calc.headline(plan, sc);
+assert.ok(h.spendMonthly > 5000 && h.spendMonthly < 12000, 'spendable in a plausible range: ' + h.spendMonthly);
+assert.strictEqual(h.actualSim.ranOutAge, null, 'money lasts with these inputs');
+const later = Calc.solveSpendable(plan, Object.assign({}, sc, { retireDate: '2030-06' })).annual;
+assert.ok(later > h.spendAnnual, 'retiring later allows more spending');
+const fl = Calc.solveSpendable(plan, Object.assign({}, sc, { state: 'FL' })).annual;
+const njS = Calc.solveSpendable(plan, Object.assign({}, sc, { state: 'NJ' })).annual;
+assert.ok(fl > 0 && njS > 0, 'all states compute');
+const poor = Calc.headline({ ...plan, accounts: [], spending: { essentialsMonthly: 9000, travelAnnual: 20000, dogAnnual: 2500 } }, { ...sc, sellHouse: false });
+assert.ok(poor.status === 'bad' && poor.actualSim.ranOutAge != null, 'runs out when spending far exceeds means');
+console.log('All calc tests passed');
