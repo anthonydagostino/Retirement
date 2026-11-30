@@ -332,21 +332,26 @@ const Calc = (() => {
         const fra = fullRetirementAge(birthYears[i]);
         let c = num(scenario['claimAge' + i], num(p.ssClaimAge, 67));
         c = clamp(c, 62, 70);
+        if (ages0[i] >= 70) c = 70; // already 70: nothing to gain by waiting
         const stopAge = ages0[i] + num(p.keepWorkingYears, 0);
         if (c < fra && stopAge > c) c = Math.min(fra, stopAge); // can't really collect early while still working full time
         return c;
       });
       people.forEach((p, i) => {
         const pia = num(p.ssMonthlyFRA, 0);
+        const collecting = num(p.ssCollectingMonthly, 0);
         const claim = claimAges[i];
-        const share = clamp(ageStart[i] + 1 - claim, 0, 1);
-        if (share > 0 && pia >= 0) {
+        const share = collecting > 0 ? 1 : clamp(ageStart[i] + 1 - claim, 0, 1);
+        if (collecting > 0) {
+          const annual = collecting * 12 * f; // already receiving: just add the yearly raises
+          ss += annual; ssEach[i] = annual;
+        } else if (share > 0 && pia >= 0) {
           let monthly = pia * ssFactor(birthYears[i], claim);
           // spousal top-up: up to half of the other spouse's full benefit
           const j = 1 - i, other = people[j];
           if (other) {
             const otherPIA = num(other.ssMonthlyFRA, 0);
-            const otherClaimed = ageStart[j] + 1 - claimAges[j] > 0;
+            const otherClaimed = num(other.ssCollectingMonthly, 0) > 0 || ageStart[j] + 1 - claimAges[j] > 0;
             const spousal = 0.5 * otherPIA * spousalFactor(birthYears[i], claim);
             if (otherClaimed && spousal > monthly) monthly = spousal;
           }
