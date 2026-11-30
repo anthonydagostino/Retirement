@@ -1,0 +1,33 @@
+name: Update prices
+
+# Refreshes prices.json a few times a day so the app has current fund/stock prices
+# without needing an API key. Scheduled runs only happen on the repository's default branch.
+on:
+  schedule:
+    - cron: '15 15,18,21 * * 1-5'   # 10:15am, 1:15pm, 4:15pm ET on weekdays (UTC-5)
+    - cron: '45 23 * * 1-5'         # 6:45pm ET, after mutual fund prices are posted
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install "yfinance>=0.2.60" curl_cffi
+      - run: python scripts/fetch_prices.py symbols.txt prices.json
+      - name: Commit updated prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          if git diff --cached --quiet; then echo "No price changes"; else git commit -m "Update prices" && git push; fi
