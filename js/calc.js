@@ -306,7 +306,7 @@ const Calc = (() => {
       const price = house.newHome;
       housingAnnual = price * num(scenario.propertyTaxRate, S.propertyTaxRate)
         + num(scenario.homeInsurance, S.homeInsurance)
-        + num(scenario.hoaMonthly, R.defaults.hoaMonthly) * 12
+        + num(scenario.hoaMonthly, num((plan.newHome || {}).hoaMonthly, R.defaults.hoaMonthly)) * 12
         + price * R.defaults.maintenancePct;
     } else {
       housingAnnual = num(H.currentPropertyTax, 0) + num(H.currentInsurance, R.states.NJ.homeInsurance)
