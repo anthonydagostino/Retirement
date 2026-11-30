@@ -5,8 +5,9 @@
   const todayYM = () => new Date().toISOString().slice(0, 7);
 
   // ---------- state ----------
+  const DEFAULT_BIRTHDAYS = { Mom: '1965-05-23', Dad: '1956-09-24' };
   function defaultPerson(name) {
-    return { name, birthdate: '', working: true, salary: 0, contributionAnnual: 0, ssMonthlyFRA: 0, ssClaimAge: 67,
+    return { name, birthdate: DEFAULT_BIRTHDAYS[name] || '', working: true, salary: 0, contributionAnnual: 0, ssMonthlyFRA: 0, ssClaimAge: name === 'Dad' ? 70 : 67,
       pensionMonthly: 0, pensionStartAge: 65, pensionCola: false, keepWorkingYears: 0, workHealthAnnual: 3000 };
   }
   function defaultPlan() {
@@ -19,7 +20,7 @@
       newHome: { priceLow: 400000, priceHigh: 700000, hoaMonthly: 0 },
       spending: { essentialsMonthly: 0, travelAnnual: 0, dogAnnual: 2500, otherAnnual: 0 },
       assumptions: { care: 'balanced', acaSubsidy: true },
-      scenario: { retireDate: todayYM(), salePrice: 1200000, state: 'NJ', newHomePrice: 550000, sellHouse: true, claimAge0: 67, claimAge1: 67 },
+      scenario: { retireDate: todayYM(), salePrice: 1200000, state: 'NJ', newHomePrice: 550000, sellHouse: true, claimAge0: 67, claimAge1: 70 },
       settings: { finnhubKey: '', avKey: '', textSize: 'normal', setupDone: false },
       pricesUpdated: null
     };
@@ -35,7 +36,7 @@
   function migrate(p) {
     const d = defaultPlan();
     for (const k of ['house', 'newHome', 'spending', 'assumptions', 'scenario', 'settings']) p[k] = Object.assign({}, d[k], p[k] || {});
-    p.people = (p.people || []).slice(0, 2).map((x, i) => Object.assign(defaultPerson(i ? 'Dad' : 'Mom'), x));
+    p.people = (p.people || []).slice(0, 2).map((x, i) => { const d = defaultPerson(i ? 'Dad' : 'Mom'); const m = Object.assign(d, x); if (!m.birthdate) m.birthdate = DEFAULT_BIRTHDAYS[i ? 'Dad' : 'Mom']; return m; });
     while (p.people.length < 2) p.people.push(defaultPerson(p.people.length ? 'Dad' : 'Mom'));
     p.accounts = (p.accounts || []).map(a => Object.assign({ id: uid(), name: '', owner: 0, type: '401k', balance: 0, cash: 0, holdings: [] }, a));
     if (p.scenario.retireDate < todayYM()) p.scenario.retireDate = todayYM();
