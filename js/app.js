@@ -24,12 +24,12 @@
       pricesUpdated: null
     };
   }
-  let plan = load();
+  const uid = () => Math.random().toString(36).slice(2, 10);
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) { const p = JSON.parse(raw); return migrate(Object.assign(defaultPlan(), p)); }
-    } catch (e) {}
+    } catch (e) { console.error('Could not load the saved plan', e); }
     return defaultPlan();
   }
   function migrate(p) {
@@ -41,8 +41,8 @@
     if (p.scenario.retireDate < todayYM()) p.scenario.retireDate = todayYM();
     return p;
   }
+  let plan = load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(plan)); } catch (e) { UI.toast('Could not save (storage full or blocked)'); } }
-  const uid = () => Math.random().toString(36).slice(2, 10);
 
   // ---------- share link / backup ----------
   function encodePlan() {
