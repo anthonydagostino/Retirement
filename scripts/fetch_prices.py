@@ -17,6 +17,20 @@ def load_symbols(path):
             out.append(s)
     return out
 
+def to_epoch(value):
+    """yfinance returns the market time as a pandas Timestamp, a datetime, or an int."""
+    if value is None:
+        return int(time.time())
+    if hasattr(value, 'timestamp'):
+        try:
+            return int(value.timestamp())
+        except Exception:
+            return int(time.time())
+    try:
+        return int(value)
+    except Exception:
+        return int(time.time())
+
 def main():
     src, dst = (sys.argv + ['symbols.txt', 'prices.json'])[1:3]
     symbols = load_symbols(src)
@@ -42,13 +56,14 @@ def main():
                     price = float(hist['Close'].iloc[-1])
             if not price:
                 raise ValueError('no price')
+            prev = meta.get('chartPreviousClose') or meta.get('previousClose')
             quotes[sym] = {
                 'price': round(float(price), 4),
-                'prevClose': meta.get('chartPreviousClose') or meta.get('previousClose'),
-                'name': meta.get('longName') or meta.get('shortName') or sym,
-                'type': meta.get('instrumentType'),
-                'currency': meta.get('currency', 'USD'),
-                'asOf': meta.get('regularMarketTime') or int(time.time()),
+                'prevClose': round(float(prev), 4) if prev else None,
+                'name': str(meta.get('longName') or meta.get('shortName') or sym),
+                'type': str(meta.get('instrumentType') or ''),
+                'currency': str(meta.get('currency') or 'USD'),
+                'asOf': to_epoch(meta.get('regularMarketTime')),
             }
         except Exception as e:  # keep the last good value rather than dropping the symbol
             if sym in previous:
@@ -56,7 +71,7 @@ def main():
             print(f'warn: {sym}: {e}', file=sys.stderr)
         time.sleep(0.8)
     out = {'updated': int(time.time()), 'source': 'yfinance', 'quotes': quotes}
-    Path(dst).write_text(json.dumps(out, indent=1, sort_keys=True) + '\n')
+    Path(dst).write_text(json.dumps(out, indent=1, sort_keys=True, default=str) + '\n')
     print(f'wrote {len(quotes)} of {len(symbols)} symbols to {dst}')
 
 if __name__ == '__main__':
