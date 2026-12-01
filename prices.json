@@ -1,407 +1,407 @@
 {
  "quotes": {
   "AAPL": {
-   "asOf": 1796060515,
+   "asOf": 1796072401,
    "currency": "USD",
    "name": "Apple Inc.",
    "prevClose": 342.56,
-   "price": 353.38,
+   "price": 354.0,
    "type": "EQUITY"
   },
   "ABBV": {
-   "asOf": 1796060534,
+   "asOf": 1796072659,
    "currency": "USD",
    "name": "AbbVie Inc.",
    "prevClose": 286.2,
-   "price": 288.74,
+   "price": 291.1,
    "type": "EQUITY"
   },
   "AGG": {
-   "asOf": 1796060506,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "iShares Core U.S. Aggregate Bond ETF",
    "prevClose": 96.15,
-   "price": 96.115,
+   "price": 96.2,
    "type": "ETF"
   },
   "AMZN": {
-   "asOf": 1796060517,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "Amazon.com, Inc.",
    "prevClose": 246.82,
-   "price": 256.585,
+   "price": 258.74,
    "type": "EQUITY"
   },
   "BAC": {
-   "asOf": 1796060541,
+   "asOf": 1796072403,
    "currency": "USD",
    "name": "Bank of America Corporation",
    "prevClose": 47.04,
-   "price": 48.89,
+   "price": 48.64,
    "type": "EQUITY"
   },
   "BND": {
-   "asOf": 1796060473,
+   "asOf": 1796072401,
    "currency": "USD",
    "name": "Vanguard Total Bond Market Index Fund ETF Shares",
    "prevClose": 71.33,
-   "price": 71.305,
+   "price": 71.37,
    "type": "ETF"
   },
   "BNDX": {
-   "asOf": 1796060469,
+   "asOf": 1796072401,
    "currency": "USD",
    "name": "Vanguard Total International Bond Index Fund ETF Shares",
    "prevClose": 47.41,
-   "price": 47.695,
+   "price": 47.73,
    "type": "ETF"
   },
   "BRK-B": {
-   "asOf": 1796060508,
+   "asOf": 1796072402,
    "currency": "USD",
    "name": "Berkshire Hathaway Inc.",
    "prevClose": 570.0,
-   "price": 575.335,
+   "price": 574.12,
    "type": "EQUITY"
   },
   "BSV": {
-   "asOf": 1796060489,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "Vanguard Short-Term Bond Index Fund ETF Shares",
    "prevClose": 76.93,
-   "price": 76.836,
+   "price": 76.86,
    "type": "ETF"
   },
   "COST": {
-   "asOf": 1796060534,
+   "asOf": 1796072401,
    "currency": "USD",
    "name": "Costco Wholesale Corporation",
    "prevClose": 1102.15,
-   "price": 1080.99,
+   "price": 1079.73,
    "type": "EQUITY"
   },
   "CVS": {
-   "asOf": 1796060542,
+   "asOf": 1796072403,
    "currency": "USD",
    "name": "CVS Health Corporation",
    "prevClose": 80.84,
-   "price": 82.19,
+   "price": 82.55,
    "type": "EQUITY"
   },
   "CVX": {
-   "asOf": 1796060536,
+   "asOf": 1796072560,
    "currency": "USD",
    "name": "Chevron Corporation",
    "prevClose": 208.37,
-   "price": 213.505,
+   "price": 211.99,
    "type": "EQUITY"
   },
   "DIA": {
-   "asOf": 1796060507,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "State Street SPDR Dow Jones Industrial Average ETF Trust",
    "prevClose": 481.08,
-   "price": 507.96,
+   "price": 507.43,
    "type": "ETF"
   },
   "DIS": {
-   "asOf": 1796060536,
+   "asOf": 1796072545,
    "currency": "USD",
    "name": "The Walt Disney Company",
    "prevClose": 117.98,
-   "price": 127.298,
+   "price": 128.59,
    "type": "EQUITY"
   },
   "FBALX": {
-   "asOf": 1796043991,
+   "asOf": 1796086912,
    "currency": "USD",
    "name": "Fidelity Balanced",
    "prevClose": 30.43,
-   "price": 31.46,
+   "price": 31.62,
    "type": "MUTUALFUND"
   },
   "FCNTX": {
-   "asOf": 1796043994,
+   "asOf": 1796086916,
    "currency": "USD",
    "name": "Fidelity Contrafund",
    "prevClose": 24.51,
-   "price": 25.96,
+   "price": 26.24,
    "type": "MUTUALFUND"
   },
   "FFFEX": {
-   "asOf": 1796043998,
+   "asOf": 1796086924,
    "currency": "USD",
    "name": "Fidelity Freedom 2030",
    "prevClose": 19.23,
-   "price": 19.9,
+   "price": 20.01,
    "type": "MUTUALFUND"
   },
   "FFTHX": {
-   "asOf": 1796043999,
+   "asOf": 1796086925,
    "currency": "USD",
    "name": "Fidelity Freedom 2035",
    "prevClose": 17.47,
-   "price": 18.16,
+   "price": 18.27,
    "type": "MUTUALFUND"
   },
   "FFTWX": {
-   "asOf": 1796043999,
+   "asOf": 1796086925,
    "currency": "USD",
    "name": "Fidelity Freedom 2025",
    "prevClose": 14.65,
-   "price": 15.11,
+   "price": 15.18,
    "type": "MUTUALFUND"
   },
   "FIHFX": {
-   "asOf": 1796044002,
+   "asOf": 1796086930,
    "currency": "USD",
    "name": "Fidelity Freedom Index 2035 Investor",
    "prevClose": 26.83,
-   "price": 27.77,
+   "price": 27.92,
    "type": "MUTUALFUND"
   },
   "FPIFX": {
-   "asOf": 1796044012,
+   "asOf": 1796086948,
    "currency": "USD",
    "name": "Fidelity Freedom Index 2020 Investor",
    "prevClose": 16.88,
-   "price": 17.26,
+   "price": 17.32,
    "type": "MUTUALFUND"
   },
   "FSKAX": {
-   "asOf": 1796044017,
+   "asOf": 1796086956,
    "currency": "USD",
    "name": "Fidelity Total Market Index",
    "prevClose": 190.37,
-   "price": 201.29,
+   "price": 202.57,
    "type": "MUTUALFUND"
   },
   "FTIHX": {
-   "asOf": 1796044018,
+   "asOf": 1796086957,
    "currency": "USD",
    "name": "Fidelity Total International Index",
    "prevClose": 17.43,
-   "price": 18.38,
+   "price": 18.56,
    "type": "MUTUALFUND"
   },
   "FXAIX": {
-   "asOf": 1796044019,
+   "asOf": 1796086958,
    "currency": "USD",
    "name": "Fidelity 500 Index",
    "prevClose": 240.44,
-   "price": 253.93,
+   "price": 255.59,
    "type": "MUTUALFUND"
   },
   "FXNAX": {
-   "asOf": 1796044019,
+   "asOf": 1796086958,
    "currency": "USD",
    "name": "Fidelity U.S. Bond Index",
    "prevClose": 10.16,
-   "price": 10.16,
+   "price": 10.15,
    "type": "MUTUALFUND"
   },
   "FZROX": {
-   "asOf": 1796044019,
+   "asOf": 1796086958,
    "currency": "USD",
    "name": "Fidelity ZERO Total Market Index",
    "prevClose": 24.13,
-   "price": 25.52,
+   "price": 25.68,
    "type": "MUTUALFUND"
   },
   "GLD": {
-   "asOf": 1796060507,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "SPDR Gold Shares",
    "prevClose": 322.87,
-   "price": 332.96,
+   "price": 332.15,
    "type": "ETF"
   },
   "GOOGL": {
-   "asOf": 1796060519,
+   "asOf": 1796072401,
    "currency": "USD",
    "name": "Alphabet Inc.",
    "prevClose": 265.29,
-   "price": 291.28,
+   "price": 295.16,
    "type": "EQUITY"
   },
   "HD": {
-   "asOf": 1796060531,
+   "asOf": 1796072403,
    "currency": "USD",
    "name": "The Home Depot, Inc.",
    "prevClose": 339.04,
-   "price": 360.11,
+   "price": 355.29,
    "type": "EQUITY"
   },
   "IBM": {
-   "asOf": 1796060513,
+   "asOf": 1796072402,
    "currency": "USD",
    "name": "International Business Machines Corporation",
    "prevClose": 224.44,
-   "price": 247.22,
+   "price": 245.24,
    "type": "EQUITY"
   },
   "INTC": {
-   "asOf": 1796060541,
+   "asOf": 1796072401,
    "currency": "USD",
    "name": "Intel Corporation",
    "prevClose": 51.28,
-   "price": 59.32,
+   "price": 59.2,
    "type": "EQUITY"
   },
   "ITOT": {
-   "asOf": 1796060464,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "iShares Core S&P Total U.S. Stock Market ETF",
    "prevClose": 150.71,
-   "price": 160.175,
+   "price": 160.09,
    "type": "ETF"
   },
   "IVV": {
-   "asOf": 1796060506,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "iShares Core S&P 500 ETF",
    "prevClose": 693.71,
-   "price": 735.96,
+   "price": 735.25,
    "type": "ETF"
   },
   "JNJ": {
-   "asOf": 1796060514,
+   "asOf": 1796072402,
    "currency": "USD",
    "name": "Johnson & Johnson",
    "prevClose": 270.47,
-   "price": 271.433,
+   "price": 270.96,
    "type": "EQUITY"
   },
   "JPM": {
-   "asOf": 1796060517,
+   "asOf": 1796072402,
    "currency": "USD",
    "name": "JPMorgan Chase & Co.",
    "prevClose": 310.53,
-   "price": 324.48,
+   "price": 322.31,
    "type": "EQUITY"
   },
   "KO": {
-   "asOf": 1796060523,
+   "asOf": 1796072402,
    "currency": "USD",
    "name": "The Coca-Cola Company",
    "prevClose": 96.99,
-   "price": 96.01,
+   "price": 95.94,
    "type": "EQUITY"
   },
   "MCD": {
-   "asOf": 1796060526,
+   "asOf": 1796072402,
    "currency": "USD",
    "name": "McDonald's Corporation",
    "prevClose": 273.24,
-   "price": 278.69,
+   "price": 278.42,
    "type": "EQUITY"
   },
   "MET": {
-   "asOf": 1796060543,
+   "asOf": 1796072402,
    "currency": "USD",
    "name": "MetLife, Inc.",
    "prevClose": 95.67,
-   "price": 101.02,
+   "price": 100.86,
    "type": "EQUITY"
   },
   "META": {
-   "asOf": 1796060516,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "Meta Platforms, Inc.",
    "prevClose": 560.84,
-   "price": 630.24,
+   "price": 633.47,
    "type": "EQUITY"
   },
   "MRK": {
-   "asOf": 1796060511,
+   "asOf": 1796072611,
    "currency": "USD",
    "name": "Merck & Co., Inc.",
    "prevClose": 133.72,
-   "price": 141.93,
+   "price": 142.16,
    "type": "EQUITY"
   },
   "MSFT": {
-   "asOf": 1796060517,
+   "asOf": 1796072401,
    "currency": "USD",
    "name": "Microsoft Corporation",
    "prevClose": 484.52,
-   "price": 490.32,
+   "price": 487.2,
    "type": "EQUITY"
   },
   "NVDA": {
-   "asOf": 1796060520,
+   "asOf": 1796072401,
    "currency": "USD",
    "name": "NVIDIA Corporation",
    "prevClose": 125.53,
-   "price": 151.86,
+   "price": 152.55,
    "type": "EQUITY"
   },
   "PEP": {
-   "asOf": 1796060537,
+   "asOf": 1796072401,
    "currency": "USD",
    "name": "PepsiCo, Inc.",
    "prevClose": 140.54,
-   "price": 141.69,
+   "price": 142.19,
    "type": "EQUITY"
   },
   "PFE": {
-   "asOf": 1796060528,
+   "asOf": 1796072496,
    "currency": "USD",
    "name": "Pfizer Inc.",
    "prevClose": 27.4,
-   "price": 28.415,
+   "price": 28.59,
    "type": "EQUITY"
   },
   "PG": {
-   "asOf": 1796060521,
+   "asOf": 1796072604,
    "currency": "USD",
    "name": "The Procter & Gamble Company",
    "prevClose": 169.37,
-   "price": 172.575,
+   "price": 172.96,
    "type": "EQUITY"
   },
   "PRU": {
-   "asOf": 1796060534,
+   "asOf": 1796072402,
    "currency": "USD",
    "name": "Prudential Financial, Inc.",
    "prevClose": 117.73,
-   "price": 121.79,
+   "price": 121.37,
    "type": "EQUITY"
   },
   "QQQ": {
-   "asOf": 1796060509,
+   "asOf": 1796072401,
    "currency": "USD",
    "name": "Invesco QQQ Trust",
    "prevClose": 608.45,
-   "price": 658.54,
+   "price": 658.15,
    "type": "ETF"
   },
   "SCHD": {
-   "asOf": 1796060505,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "Schwab U.S. Dividend Equity ETF",
    "prevClose": 33.94,
-   "price": 35.475,
+   "price": 35.44,
    "type": "ETF"
   },
   "SGOV": {
-   "asOf": 1796060513,
+   "asOf": 1796072434,
    "currency": "USD",
    "name": "iShares 0-3 Month Treasury Bond ETF",
    "prevClose": 100.64,
-   "price": 100.7142,
+   "price": 100.71,
    "type": "ETF"
   },
   "SPY": {
-   "asOf": 1796060506,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "State Street SPDR S&P 500 ETF Trust",
    "prevClose": 689.81,
-   "price": 732.675,
+   "price": 732.92,
    "type": "ETF"
   },
   "SWAGX": {
-   "asOf": 1796044104,
+   "asOf": 1796087092,
    "currency": "USD",
    "name": "Schwab US Aggregate Bond Index",
    "prevClose": 8.66,
@@ -409,63 +409,63 @@
    "type": "MUTUALFUND"
   },
   "SWPPX": {
-   "asOf": 1796044104,
+   "asOf": 1796087093,
    "currency": "USD",
    "name": "Schwab S&P 500 Index",
    "prevClose": 17.88,
-   "price": 18.88,
+   "price": 19.0,
    "type": "MUTUALFUND"
   },
   "SWTSX": {
-   "asOf": 1796044104,
+   "asOf": 1796087093,
    "currency": "USD",
    "name": "Schwab Total Stock Market Index",
    "prevClose": 16.71,
-   "price": 17.66,
+   "price": 17.78,
    "type": "MUTUALFUND"
   },
   "T": {
-   "asOf": 1796060529,
+   "asOf": 1796072575,
    "currency": "USD",
    "name": "AT&T Inc.",
    "prevClose": 22.31,
-   "price": 23.165,
+   "price": 23.1,
    "type": "EQUITY"
   },
   "TIP": {
-   "asOf": 1796060483,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "iShares TIPS Bond ETF",
    "prevClose": 105.74,
-   "price": 105.526,
+   "price": 105.67,
    "type": "ETF"
   },
   "TSLA": {
-   "asOf": 1796060522,
+   "asOf": 1796072401,
    "currency": "USD",
    "name": "Tesla, Inc.",
    "prevClose": 345.82,
-   "price": 409.485,
+   "price": 413.73,
    "type": "EQUITY"
   },
   "UNH": {
-   "asOf": 1796060541,
+   "asOf": 1796072403,
    "currency": "USD",
    "name": "UnitedHealth Group Incorporated",
    "prevClose": 339.85,
-   "price": 351.89,
+   "price": 355.13,
    "type": "EQUITY"
   },
   "VBIAX": {
-   "asOf": 1796044110,
+   "asOf": 1796087098,
    "currency": "USD",
    "name": "Vanguard Balanced Index Adm",
    "prevClose": 51.26,
-   "price": 52.96,
+   "price": 53.16,
    "type": "MUTUALFUND"
   },
   "VBTLX": {
-   "asOf": 1796044110,
+   "asOf": 1796087098,
    "currency": "USD",
    "name": "Vanguard Total Bond Market Index Adm",
    "prevClose": 9.38,
@@ -473,142 +473,142 @@
    "type": "MUTUALFUND"
   },
   "VFIAX": {
-   "asOf": 1796044110,
+   "asOf": 1796087099,
    "currency": "USD",
    "name": "Vanguard 500 Index Admiral",
    "prevClose": 638.6,
-   "price": 674.46,
+   "price": 678.84,
    "type": "MUTUALFUND"
   },
   "VOO": {
-   "asOf": 1796060475,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "Vanguard S&P 500 ETF",
    "prevClose": 635.54,
-   "price": 673.66,
+   "price": 672.84,
    "type": "ETF"
   },
   "VTHRX": {
-   "asOf": 1796044111,
+   "asOf": 1796087100,
    "currency": "USD",
    "name": "Vanguard Target Retirement 2030 Fund",
    "prevClose": 42.86,
-   "price": 44.21,
+   "price": 44.42,
    "type": "MUTUALFUND"
   },
   "VTI": {
-   "asOf": 1796060475,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "Vanguard Morningstar Total Stock Market ETF",
    "prevClose": 340.02,
-   "price": 361.36,
+   "price": 361.08,
    "type": "ETF"
   },
   "VTIAX": {
-   "asOf": 1796044111,
+   "asOf": 1796087100,
    "currency": "USD",
    "name": "Vanguard Total Intl Stock Index Admiral",
    "prevClose": 40.47,
-   "price": 42.66,
+   "price": 43.07,
    "type": "MUTUALFUND"
   },
   "VTINX": {
-   "asOf": 1796044111,
+   "asOf": 1796087100,
    "currency": "USD",
    "name": "Vanguard Target Retirement Income Fund",
    "prevClose": 13.73,
-   "price": 13.96,
+   "price": 14.0,
    "type": "MUTUALFUND"
   },
   "VTIP": {
-   "asOf": 1796060491,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "Vanguard Short-Term Inflation-Protected Securities Index Fund ETF Shares",
    "prevClose": 48.74,
-   "price": 48.7,
+   "price": 48.71,
    "type": "ETF"
   },
   "VTSAX": {
-   "asOf": 1796044111,
+   "asOf": 1796087100,
    "currency": "USD",
    "name": "Vanguard MStar Total Stk Mkt Idx Admiral",
    "prevClose": 165.34,
-   "price": 174.77,
+   "price": 175.9,
    "type": "MUTUALFUND"
   },
   "VTTHX": {
-   "asOf": 1796044111,
+   "asOf": 1796087100,
    "currency": "USD",
    "name": "Vanguard Target Retirement 2035 Fund",
    "prevClose": 27.75,
-   "price": 28.75,
+   "price": 28.91,
    "type": "MUTUALFUND"
   },
   "VTTVX": {
-   "asOf": 1796044111,
+   "asOf": 1796087100,
    "currency": "USD",
    "name": "Vanguard Target Retirement 2025 Fund",
    "prevClose": 20.21,
-   "price": 20.72,
+   "price": 20.8,
    "type": "MUTUALFUND"
   },
   "VWELX": {
-   "asOf": 1796044112,
+   "asOf": 1796087100,
    "currency": "USD",
    "name": "Vanguard Wellington Inv",
    "prevClose": 44.18,
-   "price": 45.73,
+   "price": 45.94,
    "type": "MUTUALFUND"
   },
   "VWINX": {
-   "asOf": 1796044112,
+   "asOf": 1796087100,
    "currency": "USD",
    "name": "Vanguard Wellesley Income Inv",
    "prevClose": 25.28,
-   "price": 25.7,
+   "price": 25.69,
    "type": "MUTUALFUND"
   },
   "VXUS": {
-   "asOf": 1796060477,
+   "asOf": 1796072400,
    "currency": "USD",
    "name": "Vanguard Total International Stock Index Fund ETF Shares",
    "prevClose": 75.38,
-   "price": 80.085,
+   "price": 80.08,
    "type": "ETF"
   },
   "VZ": {
-   "asOf": 1796060523,
+   "asOf": 1796072402,
    "currency": "USD",
    "name": "Verizon Communications Inc.",
    "prevClose": 46.48,
-   "price": 47.025,
+   "price": 47.25,
    "type": "EQUITY"
   },
   "WFC": {
-   "asOf": 1796060539,
+   "asOf": 1796072647,
    "currency": "USD",
    "name": "Wells Fargo & Company",
    "prevClose": 78.62,
-   "price": 82.11,
+   "price": 81.39,
    "type": "EQUITY"
   },
   "WMT": {
-   "asOf": 1796060530,
+   "asOf": 1796072401,
    "currency": "USD",
    "name": "Walmart Inc.",
    "prevClose": 127.95,
-   "price": 129.19,
+   "price": 130.03,
    "type": "EQUITY"
   },
   "XOM": {
-   "asOf": 1796060528,
+   "asOf": 1796072591,
    "currency": "USD",
    "name": "ExxonMobil Holdings Corporation",
    "prevClose": 159.99,
-   "price": 162.758,
+   "price": 161.5,
    "type": "EQUITY"
   }
  },
  "source": "yfinance",
- "updated": 1796060550
+ "updated": 1796114065
 }
