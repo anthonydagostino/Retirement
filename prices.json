@@ -457,7 +457,7 @@
    "type": "EQUITY"
   },
   "VBIAX": {
-   "asOf": 1796773780,
+   "asOf": 1796778282,
    "currency": "USD",
    "name": "Vanguard Balanced Index Adm",
    "prevClose": 53.28,
@@ -465,7 +465,7 @@
    "type": "MUTUALFUND"
   },
   "VBTLX": {
-   "asOf": 1796773780,
+   "asOf": 1796778282,
    "currency": "USD",
    "name": "Vanguard Total Bond Market Index Adm",
    "prevClose": 9.31,
@@ -473,7 +473,7 @@
    "type": "MUTUALFUND"
   },
   "VFIAX": {
-   "asOf": 1796773780,
+   "asOf": 1796778282,
    "currency": "USD",
    "name": "Vanguard 500 Index Admiral",
    "prevClose": 684.41,
@@ -489,7 +489,7 @@
    "type": "ETF"
   },
   "VTHRX": {
-   "asOf": 1796773782,
+   "asOf": 1796778283,
    "currency": "USD",
    "name": "Vanguard Target Retirement 2030 Fund",
    "prevClose": 44.5,
@@ -505,7 +505,7 @@
    "type": "ETF"
   },
   "VTIAX": {
-   "asOf": 1796773782,
+   "asOf": 1796778283,
    "currency": "USD",
    "name": "Vanguard Total Intl Stock Index Admiral",
    "prevClose": 43.34,
@@ -513,7 +513,7 @@
    "type": "MUTUALFUND"
   },
   "VTINX": {
-   "asOf": 1796773782,
+   "asOf": 1796778283,
    "currency": "USD",
    "name": "Vanguard Target Retirement Income Fund",
    "prevClose": 13.98,
@@ -529,7 +529,7 @@
    "type": "ETF"
   },
   "VTSAX": {
-   "asOf": 1796773782,
+   "asOf": 1796778283,
    "currency": "USD",
    "name": "Vanguard MStar Total Stk Mkt Idx Admiral",
    "prevClose": 177.34,
@@ -537,7 +537,7 @@
    "type": "MUTUALFUND"
   },
   "VTTHX": {
-   "asOf": 1796773782,
+   "asOf": 1796778283,
    "currency": "USD",
    "name": "Vanguard Target Retirement 2035 Fund",
    "prevClose": 28.99,
@@ -545,7 +545,7 @@
    "type": "MUTUALFUND"
   },
   "VTTVX": {
-   "asOf": 1796773782,
+   "asOf": 1796778283,
    "currency": "USD",
    "name": "Vanguard Target Retirement 2025 Fund",
    "prevClose": 20.81,
@@ -553,7 +553,7 @@
    "type": "MUTUALFUND"
   },
   "VWELX": {
-   "asOf": 1796773782,
+   "asOf": 1796778284,
    "currency": "USD",
    "name": "Vanguard Wellington Inv",
    "prevClose": 46.08,
@@ -561,7 +561,7 @@
    "type": "MUTUALFUND"
   },
   "VWINX": {
-   "asOf": 1796773782,
+   "asOf": 1796778284,
    "currency": "USD",
    "name": "Vanguard Wellesley Income Inv",
    "prevClose": 25.65,
@@ -610,5 +610,5 @@
   }
  },
  "source": "yfinance",
- "updated": 1796779240
+ "updated": 1796803159
 }
