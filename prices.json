@@ -4,7 +4,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "Apple Inc.",
-   "prevClose": 350.95,
+   "prevClose": 346.85,
    "price": 352.27,
    "type": "EQUITY"
   },
@@ -12,7 +12,7 @@
    "asOf": 1796850209,
    "currency": "USD",
    "name": "AbbVie Inc.",
-   "prevClose": 286.2,
+   "prevClose": 285.6,
    "price": 291.54,
    "type": "EQUITY"
   },
@@ -20,7 +20,7 @@
    "asOf": 1796850000,
    "currency": "USD",
    "name": "iShares Core U.S. Aggregate Bond ETF",
-   "prevClose": 95.21,
+   "prevClose": 95.23,
    "price": 95.91,
    "type": "ETF"
   },
@@ -28,7 +28,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "Amazon.com, Inc.",
-   "prevClose": 262.47,
+   "prevClose": 258.78,
    "price": 257.55,
    "type": "EQUITY"
   },
@@ -36,7 +36,7 @@
    "asOf": 1796850002,
    "currency": "USD",
    "name": "Bank of America Corporation",
-   "prevClose": 48.5,
+   "prevClose": 47.49,
    "price": 46.44,
    "type": "EQUITY"
   },
@@ -60,7 +60,7 @@
    "asOf": 1796850002,
    "currency": "USD",
    "name": "Berkshire Hathaway Inc.",
-   "prevClose": 575.96,
+   "prevClose": 574.46,
    "price": 571.49,
    "type": "EQUITY"
   },
@@ -68,7 +68,7 @@
    "asOf": 1796850000,
    "currency": "USD",
    "name": "Vanguard Short-Term Bond Index Fund ETF Shares",
-   "prevClose": 76.36,
+   "prevClose": 76.35,
    "price": 76.59,
    "type": "ETF"
   },
@@ -76,7 +76,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "Costco Wholesale Corporation",
-   "prevClose": 1090.29,
+   "prevClose": 1095.26,
    "price": 1081.25,
    "type": "EQUITY"
   },
@@ -84,7 +84,7 @@
    "asOf": 1796850002,
    "currency": "USD",
    "name": "CVS Health Corporation",
-   "prevClose": 84.2,
+   "prevClose": 85.31,
    "price": 83.76,
    "type": "EQUITY"
   },
@@ -92,7 +92,7 @@
    "asOf": 1796850147,
    "currency": "USD",
    "name": "Chevron Corporation",
-   "prevClose": 215.67,
+   "prevClose": 212.33,
    "price": 212.37,
    "type": "EQUITY"
   },
@@ -100,7 +100,7 @@
    "asOf": 1796850000,
    "currency": "USD",
    "name": "State Street SPDR Dow Jones Industrial Average ETF Trust",
-   "prevClose": 512.61,
+   "prevClose": 511.73,
    "price": 507.6,
    "type": "ETF"
   },
@@ -108,7 +108,7 @@
    "asOf": 1796850091,
    "currency": "USD",
    "name": "The Walt Disney Company",
-   "prevClose": 131.35,
+   "prevClose": 129.95,
    "price": 133.17,
    "type": "EQUITY"
   },
@@ -212,7 +212,7 @@
    "asOf": 1796850000,
    "currency": "USD",
    "name": "SPDR Gold Shares",
-   "prevClose": 335.41,
+   "prevClose": 342.82,
    "price": 352.71,
    "type": "ETF"
   },
@@ -220,7 +220,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "Alphabet Inc.",
-   "prevClose": 291.63,
+   "prevClose": 291.71,
    "price": 282.54,
    "type": "EQUITY"
   },
@@ -228,7 +228,7 @@
    "asOf": 1796850002,
    "currency": "USD",
    "name": "The Home Depot, Inc.",
-   "prevClose": 356.33,
+   "prevClose": 354.87,
    "price": 350.62,
    "type": "EQUITY"
   },
@@ -236,7 +236,7 @@
    "asOf": 1796850002,
    "currency": "USD",
    "name": "International Business Machines Corporation",
-   "prevClose": 252.66,
+   "prevClose": 274.67,
    "price": 283.59,
    "type": "EQUITY"
   },
@@ -244,7 +244,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "Intel Corporation",
-   "prevClose": 60.5,
+   "prevClose": 63.06,
    "price": 57.55,
    "type": "EQUITY"
   },
@@ -252,7 +252,7 @@
    "asOf": 1796850000,
    "currency": "USD",
    "name": "iShares Core S&P Total U.S. Stock Market ETF",
-   "prevClose": 161.56,
+   "prevClose": 161.71,
    "price": 158.65,
    "type": "ETF"
   },
@@ -260,7 +260,7 @@
    "asOf": 1796850000,
    "currency": "USD",
    "name": "iShares Core S&P 500 ETF",
-   "prevClose": 742.19,
+   "prevClose": 742.5,
    "price": 727.78,
    "type": "ETF"
   },
@@ -268,7 +268,7 @@
    "asOf": 1796850003,
    "currency": "USD",
    "name": "Johnson & Johnson",
-   "prevClose": 267.53,
+   "prevClose": 264.38,
    "price": 266.58,
    "type": "EQUITY"
   },
@@ -276,7 +276,7 @@
    "asOf": 1796850002,
    "currency": "USD",
    "name": "JPMorgan Chase & Co.",
-   "prevClose": 325.1,
+   "prevClose": 320.91,
    "price": 312.69,
    "type": "EQUITY"
   },
@@ -284,7 +284,7 @@
    "asOf": 1796850002,
    "currency": "USD",
    "name": "The Coca-Cola Company",
-   "prevClose": 94.58,
+   "prevClose": 94.85,
    "price": 96.08,
    "type": "EQUITY"
   },
@@ -292,7 +292,7 @@
    "asOf": 1796850002,
    "currency": "USD",
    "name": "McDonald's Corporation",
-   "prevClose": 278.6,
+   "prevClose": 281.0,
    "price": 282.3,
    "type": "EQUITY"
   },
@@ -300,7 +300,7 @@
    "asOf": 1796850002,
    "currency": "USD",
    "name": "MetLife, Inc.",
-   "prevClose": 100.92,
+   "prevClose": 99.48,
    "price": 99.05,
    "type": "EQUITY"
   },
@@ -308,7 +308,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "Meta Platforms, Inc.",
-   "prevClose": 646.3,
+   "prevClose": 627.51,
    "price": 651.17,
    "type": "EQUITY"
   },
@@ -316,7 +316,7 @@
    "asOf": 1796850186,
    "currency": "USD",
    "name": "Merck & Co., Inc.",
-   "prevClose": 142.72,
+   "prevClose": 142.75,
    "price": 141.91,
    "type": "EQUITY"
   },
@@ -324,7 +324,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "Microsoft Corporation",
-   "prevClose": 476.54,
+   "prevClose": 467.11,
    "price": 457.89,
    "type": "EQUITY"
   },
@@ -332,7 +332,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "NVIDIA Corporation",
-   "prevClose": 151.72,
+   "prevClose": 150.57,
    "price": 132.82,
    "type": "EQUITY"
   },
@@ -340,7 +340,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "PepsiCo, Inc.",
-   "prevClose": 141.37,
+   "prevClose": 139.51,
    "price": 136.46,
    "type": "EQUITY"
   },
@@ -348,7 +348,7 @@
    "asOf": 1796850201,
    "currency": "USD",
    "name": "Pfizer Inc.",
-   "prevClose": 28.61,
+   "prevClose": 28.32,
    "price": 28.37,
    "type": "EQUITY"
   },
@@ -356,7 +356,7 @@
    "asOf": 1796850183,
    "currency": "USD",
    "name": "The Procter & Gamble Company",
-   "prevClose": 174.32,
+   "prevClose": 175.15,
    "price": 176.53,
    "type": "EQUITY"
   },
@@ -364,7 +364,7 @@
    "asOf": 1796850002,
    "currency": "USD",
    "name": "Prudential Financial, Inc.",
-   "prevClose": 120.98,
+   "prevClose": 119.37,
    "price": 117.65,
    "type": "EQUITY"
   },
@@ -372,7 +372,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "Invesco QQQ Trust",
-   "prevClose": 666.26,
+   "prevClose": 672.16,
    "price": 653.69,
    "type": "ETF"
   },
@@ -380,7 +380,7 @@
    "asOf": 1796850000,
    "currency": "USD",
    "name": "Schwab U.S. Dividend Equity ETF",
-   "prevClose": 35.6,
+   "prevClose": 35.59,
    "price": 35.18,
    "type": "ETF"
   },
@@ -388,7 +388,7 @@
    "asOf": 1796850045,
    "currency": "USD",
    "name": "iShares 0-3 Month Treasury Bond ETF",
-   "prevClose": 100.42,
+   "prevClose": 100.44,
    "price": 100.49,
    "type": "ETF"
   },
@@ -396,7 +396,7 @@
    "asOf": 1796850000,
    "currency": "USD",
    "name": "State Street SPDR S&P 500 ETF Trust",
-   "prevClose": 738.86,
+   "prevClose": 739.18,
    "price": 724.75,
    "type": "ETF"
   },
@@ -428,7 +428,7 @@
    "asOf": 1796850129,
    "currency": "USD",
    "name": "AT&T Inc.",
-   "prevClose": 23.05,
+   "prevClose": 22.89,
    "price": 22.33,
    "type": "EQUITY"
   },
@@ -436,7 +436,7 @@
    "asOf": 1796850000,
    "currency": "USD",
    "name": "iShares TIPS Bond ETF",
-   "prevClose": 104.06,
+   "prevClose": 103.9,
    "price": 104.74,
    "type": "ETF"
   },
@@ -444,7 +444,7 @@
    "asOf": 1796850000,
    "currency": "USD",
    "name": "Tesla, Inc.",
-   "prevClose": 424.59,
+   "prevClose": 424.76,
    "price": 349.02,
    "type": "EQUITY"
   },
@@ -452,7 +452,7 @@
    "asOf": 1796850002,
    "currency": "USD",
    "name": "UnitedHealth Group Incorporated",
-   "prevClose": 359.25,
+   "prevClose": 362.97,
    "price": 359.68,
    "type": "EQUITY"
   },
@@ -484,7 +484,7 @@
    "asOf": 1796850000,
    "currency": "USD",
    "name": "Vanguard S&P 500 ETF",
-   "prevClose": 679.17,
+   "prevClose": 679.48,
    "price": 666.08,
    "type": "ETF"
   },
@@ -500,7 +500,7 @@
    "asOf": 1796850000,
    "currency": "USD",
    "name": "Vanguard Morningstar Total Stock Market ETF",
-   "prevClose": 364.51,
+   "prevClose": 364.87,
    "price": 357.97,
    "type": "ETF"
   },
@@ -524,7 +524,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "Vanguard Short-Term Inflation-Protected Securities Index Fund ETF Shares",
-   "prevClose": 48.61,
+   "prevClose": 48.55,
    "price": 48.67,
    "type": "ETF"
   },
@@ -572,7 +572,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "Vanguard Total International Stock Index Fund ETF Shares",
-   "prevClose": 81.06,
+   "prevClose": 81.29,
    "price": 80.69,
    "type": "ETF"
   },
@@ -580,7 +580,7 @@
    "asOf": 1796850002,
    "currency": "USD",
    "name": "Verizon Communications Inc.",
-   "prevClose": 47.82,
+   "prevClose": 47.43,
    "price": 48.4,
    "type": "EQUITY"
   },
@@ -588,7 +588,7 @@
    "asOf": 1796850253,
    "currency": "USD",
    "name": "Wells Fargo & Company",
-   "prevClose": 81.86,
+   "prevClose": 81.06,
    "price": 79.37,
    "type": "EQUITY"
   },
@@ -596,7 +596,7 @@
    "asOf": 1796850001,
    "currency": "USD",
    "name": "Walmart Inc.",
-   "prevClose": 126.64,
+   "prevClose": 126.04,
    "price": 126.22,
    "type": "EQUITY"
   },
@@ -604,11 +604,11 @@
    "asOf": 1796850162,
    "currency": "USD",
    "name": "ExxonMobil Holdings Corporation",
-   "prevClose": 163.06,
+   "prevClose": 161.37,
    "price": 163.31,
    "type": "EQUITY"
   }
  },
  "source": "yfinance",
- "updated": 1796881486
+ "updated": 1796902569
 }
