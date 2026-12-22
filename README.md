@@ -1,7 +1,7 @@
 # Our Retirement Plan
 
 A simple, private retirement planner built for two people who are about to retire, sell a house in
-Toms River, NJ, downsize somewhere in New Jersey, North Carolina or Florida, travel a lot, and bring
+Toms River, NJ, downsize somewhere in New Jersey, South Carolina or Florida, travel a lot, and bring
 the dog. It answers one question on the first screen:
 
 > **If we stop working on this date, how much could we spend each month, after taxes, health
@@ -46,7 +46,7 @@ instead of showing a dollar answer.
 - Federal income tax (2026 brackets, standard deduction, 65+ additions, the temporary $6,000 senior
   deduction through 2028, capital gains rates, taxation of Social Security).
 - State income tax: NJ brackets with the retirement income exclusion and no tax on Social Security;
-  NC flat 3.99%; FL none.
+  SC 1.99%/5.21% with the 65+, retirement, capital gain and income-adjusted deductions; FL none.
 - Social Security early/late claiming factors, spousal top-up, cost-of-living raises, and the
   earnings test logic (no early claiming while still working).
 - Medicare at 65 (Part B $202.90, Part D, Medigap Plan G by state) and marketplace insurance before

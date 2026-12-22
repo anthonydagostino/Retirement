@@ -34,7 +34,13 @@ assert.strictEqual(fed2029.deduction, 32200 + 2 * 1650, 'no senior bonus after 2
 
 // State tax
 assert.strictEqual(Calc.stateTax('FL', { ordinary: 100000, ages: [65, 65] }), 0, 'Florida has no income tax');
-near(Calc.stateTax('NC', { ordinary: 100000, ltcg: 0, ages: [65, 65] }), (100000 - 25500) * 0.0399, 1, 'NC flat tax after deduction');
+const scTax = (o) => Calc.stateTax('SC', { ages: [65, 65], federalAGI: num0(o.ordinary) + num0(o.ltcg), ...o });
+function num0(x) { return x || 0; }
+near(scTax({ ordinary: 70000, retirementIncome: 70000 }), 10000 * 0.0199, 1, 'SC couple 65+: $15k each plus the full $30k deduction');
+near(scTax({ ordinary: 135000, retirementIncome: 135000 }), 30000 * 0.0199 + (135000 - 30000 - 15000 - 30000) * 0.0521, 1, 'SC: half the $30k deduction is left at $135k');
+near(scTax({ ordinary: 200000, retirementIncome: 200000 }), 30000 * 0.0199 + 140000 * 0.0521, 1, 'SC: no income-adjusted deduction above $190k');
+near(scTax({ ordinary: 50000, retirementIncome: 50000, retirementEach: [50000, 0], ages: [61, 70] }), 2000 * 0.0199, 1, 'SC: $3k at 61, $15k at 70');
+near(scTax({ ltcg: 100000, ages: [60, 60] }), (56000 - 30000 * (1 - 20 / 110)) * 0.0521 - 966, 1, 'SC: 44% of gains untaxed');
 const nj = Calc.stateTax('NJ', { ordinary: 90000, retirementIncome: 90000, ages: [65, 65] });
 assert.strictEqual(nj, 0, 'NJ: $90k of retirement income under $100k is fully excluded');
 const nj2 = Calc.stateTax('NJ', { ordinary: 160000, retirementIncome: 160000, ages: [65, 65] });
@@ -49,7 +55,7 @@ const plan = { people: [{ name: 'Mom', birthdate: '1964-04-10', salary: 85000, s
   accounts: [{ type: '401k', owner: 1, balance: 650000 }, { type: '401k', owner: 0, balance: 300000 }, { type: 'savings', owner: 2, balance: 60000 }, { type: 'brokerage', owner: 2, holdings: [{ symbol: 'VTI', shares: 300, price: 300 }] }],
   house: { saleGuess: 1200000, mortgageBalance: 120000, purchasePrice: 350000, improvements: 80000, commissionPct: 5 },
   spending: { essentialsMonthly: 5500, travelAnnual: 15000, dogAnnual: 2500 }, assumptions: { care: 'balanced' } };
-const sc = { retireDate: '2027-06', salePrice: 1200000, state: 'NC', newHomePrice: 550000, claimAge0: 67, claimAge1: 70 };
+const sc = { retireDate: '2027-06', salePrice: 1200000, state: 'SC', newHomePrice: 550000, claimAge0: 67, claimAge1: 70 };
 const h = Calc.headline(plan, sc);
 assert.ok(h.spendMonthly > 5000 && h.spendMonthly < 12000, 'spendable in a plausible range: ' + h.spendMonthly);
 assert.strictEqual(h.actualSim.ranOutAge, null, 'money lasts with these inputs');

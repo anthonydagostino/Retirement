@@ -42,19 +42,24 @@ const RULES = {
       acaPremium60: 1200, // monthly per person, unsubsidized benchmark silver, age 60-64 (KFF 2026, age-adjusted)
       label: 'Stay in New Jersey'
     },
-    NC: {
-      name: 'North Carolina',
+    SC: {
+      name: 'South Carolina',
       incomeTax: true,
-      flatRate: 0.0399,          // 2026 rate (scheduled 3.99% in 2026)
-      standardDeductionMFJ: 25500,
+      // 2026 rules (H.4216 / Act 110, signed March 30, 2026)
+      brackets: [[30000, 0.0199], [Infinity, 0.0521]],
+      // SC Income Adjusted Deduction for couples: shrinks to zero as federal AGI goes from start to start + range
+      incomeAdjustedDeduction: { mfj: 30000, start: 80000, range: 110000 },
+      retirementDeduction: { under65: 3000, from65: 10000 }, // per person, against that person's own retirement income
+      age65Deduction: 15000,     // per person 65+, any income, reduced by the retirement deduction taken
+      capitalGainDeduction: 0.44, // share of long-term gains that is not taxed
       taxesSocialSecurity: false,
-      propertyTaxRate: 0.0070,
-      homeInsurance: 3000,
-      salesTax: 0.07,
+      propertyTaxRate: 0.0060,   // assumption for a new purchase; statewide owner-occupied average is about 0.5%
+      homeInsurance: 3300,       // 2026 statewide averages run $3,100-$3,500; the coast costs more, plus flood
+      salesTax: 0.075,
       buyerClosingPct: 0.015,
-      medigapG65: 170,
-      acaPremium60: 1400,
-      label: 'Move to North Carolina'
+      medigapG65: 170,           // 2026 averages range from $132 to $229
+      acaPremium60: 1250,        // about $1,200 at age 60 in 2026, rising with age
+      label: 'Move to South Carolina'
     },
     FL: {
       name: 'Florida',
@@ -123,7 +128,7 @@ const RULES = {
 
   defaults: {
     commissionPct: 5.0,
-    movingCost: 9000, // full-service 3-4 bedroom: NJ to NC about $7,500, NJ to FL about $9,000
+    movingCost: 9000, // full-service 3-4 bedroom: NJ to SC about $4,000-$7,700, NJ to FL about $9,000
     maintenancePct: 0.01, // of home value per year
     hoaMonthly: 0,
     travelTaper: [[75, 1.0], [85, 0.6], [200, 0.3]], // share of travel budget by age ("go-go, slow-go, no-go")

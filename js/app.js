@@ -48,6 +48,8 @@
   }
   function migrate(p) {
     if (num(p.version, 1) < 2) clearExamples(p);
+    // Earlier versions offered North Carolina by mistake; any cost quotes entered for it no longer apply
+    if (p.scenario && p.scenario.state === 'NC') { p.scenario.state = 'SC'; delete p.scenario.propertyTaxRate; delete p.scenario.homeInsurance; }
     const d = defaultPlan();
     for (const k of ['house', 'newHome', 'spending', 'assumptions', 'scenario', 'settings']) p[k] = Object.assign({}, d[k], p[k] || {});
     p.people = (p.people || []).slice(0, 2).map((x, i) => { const d = defaultPerson(i ? 'Dad' : 'Mom'); const m = Object.assign(d, x); if (!m.birthdate) m.birthdate = DEFAULT_BIRTHDAYS[i ? 'Dad' : 'Mom']; return m; });
@@ -180,7 +182,7 @@
         ${hasSale ? UI.sliderField({ id: 'sSale', label: 'Sell our house for', min: sMin, max: sMax, step: 5000, value: sc.salePrice, format: money, sub: '' }) : ''}
         ${hasSale && H.saleHigh > H.saleLow ? `<div class="choices">${[H.saleLow, H.saleGuess, H.saleHigh].map(v => `<button type="button" class="choice" data-sale="${v}">${money(v)}</button>`).join('')}</div>` : ''}
         <div class="field" style="margin-top:16px"><span class="label">Move to</span>
-        ${UI.choices({ name: 'state', value: sc.state, options: [{ value: 'NJ', label: 'New Jersey', sub: 'stay nearby' }, { value: 'NC', label: 'North Carolina', sub: 'lower costs' }, { value: 'FL', label: 'Florida', sub: 'no income tax' }] })}</div>
+        ${UI.choices({ name: 'state', value: sc.state, options: [{ value: 'NJ', label: 'New Jersey', sub: 'stay nearby' }, { value: 'SC', label: 'South Carolina', sub: 'lower costs' }, { value: 'FL', label: 'Florida', sub: 'no income tax' }] })}</div>
         ${hasNew ? UI.sliderField({ id: 'sNew', label: 'New home costs', min: nMin, max: nMax, step: 5000, value: sc.newHomePrice, format: money }) : ''}
         </div>
         <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
@@ -320,7 +322,7 @@
     const box = $('#homeCompare'); if (!box) return;
     const sc = plan.scenario;
     const dates = Calc.compareRetireDates(plan, sc, [0, 12, 24, 36, 60]);
-    const states = Calc.compareValues(plan, sc, 'state', ['NJ', 'NC', 'FL']);
+    const states = Calc.compareValues(plan, sc, 'state', ['NJ', 'SC', 'FL']);
     const prices = sc.sellHouse !== false ? Calc.compareValues(plan, sc, 'salePrice', [...new Set([plan.house.saleLow, plan.house.saleGuess, plan.house.saleHigh, sc.salePrice])].sort((a, b) => a - b)) : [];
     const row = (k, v, hi) => `<div class="mrow"><span class="k">${esc(k)}</span><span class="v ${hi ? 'pos' : ''}">${money(v)} / mo</span></div>`;
     box.innerHTML = `<div class="card"><h2>What changes the answer most</h2>
@@ -462,7 +464,7 @@
         ${UI.moneyInput({ id: 'hImp', label: 'Major improvements over the years (roof, kitchen, additions, etc.)', value: H.improvements, help: 'Every dollar you can document lowers any tax on the profit.' })}
         <p class="help">The next few boxes hold typical 2026 costs. Change them if you get a real quote.</p>
         <div class="row">${UI.textInput({ id: 'hComm', label: 'Agent commission (%)', value: H.commissionPct, inputmode: 'decimal' })}${UI.moneyInput({ id: 'hAtty', label: 'Attorney and closing extras', value: H.attorneyMisc })}</div>
-        ${UI.moneyInput({ id: 'hMove', label: 'Moving cost (full-service movers)', value: H.movingCost, help: 'About $7,500 to North Carolina, $9,000 to Florida for a 3 to 4 bedroom house.' })}
+        ${UI.moneyInput({ id: 'hMove', label: 'Moving cost (full-service movers)', value: H.movingCost, help: 'About $4,000 to $7,700 to South Carolina, $9,000 to Florida for a 3 to 4 bedroom house.' })}
         <h3>If you stay instead of selling</h3>
         <div class="row">${UI.moneyInput({ id: 'hTax', label: 'Property tax per year now', value: H.currentPropertyTax })}${UI.moneyInput({ id: 'hIns', label: 'Home insurance per year', value: H.currentInsurance })}</div>
         <div class="row">${UI.moneyInput({ id: 'hHoa', label: 'HOA per month (if any)', value: H.currentHoaMonthly })}${UI.moneyInput({ id: 'hMortPay', label: 'Mortgage payment per month', value: H.currentMortgageMonthly })}</div>
@@ -474,7 +476,7 @@
         <details class="acc" style="box-shadow:none;border:1px solid var(--line)"><summary><span class="ic">⚙️</span>Fine-tune costs by state (optional)</summary><div class="body">
           <p class="help">We use typical 2026 figures. If you have an actual quote, enter it here and it will be used for the state selected on the Home screen (${esc(RULES.states[sc.state].name)}).</p>
           <div class="row">${UI.textInput({ id: 'nPtr', label: 'Property tax rate (% of price per year)', value: sc.propertyTaxRate != null ? (sc.propertyTaxRate * 100).toFixed(2) : '', placeholder: (RULES.states[sc.state].propertyTaxRate * 100).toFixed(2), inputmode: 'decimal' })}${UI.moneyInput({ id: 'nIns', label: 'Home insurance per year', value: sc.homeInsurance, placeholder: String(RULES.states[sc.state].homeInsurance) })}</div>
-          <p class="tiny">Typical: NJ about 2.0% and $1,500; NC about 0.7% and $3,000; FL about 0.8% and $6,500 (plus flood insurance). Leave blank to use typical numbers.</p>
+          <p class="tiny">Typical: NJ about 2.0% and $1,500; SC about 0.6% and $3,300 (more on the coast); FL about 0.8% and $6,500 (plus flood insurance). Leave blank to use typical numbers.</p>
         </div></details>
         <div class="btn-row"><button class="btn" id="hSave">Save</button></div>
       </div>
@@ -662,7 +664,7 @@
       } },
     { title: 'Your house', body: () => `<p class="help">Toms River prices vary a lot. Give a low and a high guess; you can slide between them on the Home screen.</p><div class="row">${UI.moneyInput({ id: 'wLow', label: 'Lowest likely sale price', value: plan.house.saleLow })}${UI.moneyInput({ id: 'wHigh', label: 'Highest likely sale price', value: plan.house.saleHigh })}</div>${UI.moneyInput({ id: 'wMort', label: 'Mortgage still owed (0 if paid off)', value: plan.house.mortgageBalance, askZero: true })}<div class="row">${UI.moneyInput({ id: 'wPaid', label: 'What you paid for it', value: plan.house.purchasePrice })}${UI.moneyInput({ id: 'wImp', label: 'Major improvements since', value: plan.house.improvements })}</div>`,
       save: (r) => { const H = plan.house; [H.saleLow, H.saleHigh] = readRange(r, 'wLow', 'wHigh'); H.saleGuess = midpoint(H.saleLow, H.saleHigh); plan.scenario.salePrice = H.saleGuess; H.mortgageBalance = UI.readMoneyOrBlank(r, 'wMort'); H.purchasePrice = UI.readMoney(r, 'wPaid'); H.improvements = UI.readMoney(r, 'wImp'); } },
-    { title: 'The next home', body: () => `<div class="field"><span class="label">Where are you leaning?</span>${UI.choices({ name: 'wState', value: plan.scenario.state, options: [{ value: 'NJ', label: 'New Jersey' }, { value: 'NC', label: 'North Carolina' }, { value: 'FL', label: 'Florida' }] })}</div><p class="help">Price range you would shop in:</p><div class="row">${UI.moneyInput({ id: 'wNLow', label: 'Lowest', value: plan.newHome.priceLow })}${UI.moneyInput({ id: 'wNHigh', label: 'Highest', value: plan.newHome.priceHigh })}</div>`,
+    { title: 'The next home', body: () => `<div class="field"><span class="label">Where are you leaning?</span>${UI.choices({ name: 'wState', value: plan.scenario.state, options: [{ value: 'NJ', label: 'New Jersey' }, { value: 'SC', label: 'South Carolina' }, { value: 'FL', label: 'Florida' }] })}</div><p class="help">Price range you would shop in:</p><div class="row">${UI.moneyInput({ id: 'wNLow', label: 'Lowest', value: plan.newHome.priceLow })}${UI.moneyInput({ id: 'wNHigh', label: 'Highest', value: plan.newHome.priceHigh })}</div>`,
       save: (r) => { const NH = plan.newHome; [NH.priceLow, NH.priceHigh] = readRange(r, 'wNLow', 'wNHigh'); plan.scenario.newHomePrice = midpoint(NH.priceLow, NH.priceHigh); },
       after: (r) => UI.wireChoices(r, (n, v) => { plan.scenario.state = v; }) },
     { title: 'What you spend', body: () => `<p class="help">Look at a few months of statements. Do <b>not</b> include income taxes, health insurance or house costs (we add those).</p>${UI.moneyInput({ id: 'wEss', label: 'Everyday living per month', value: plan.spending.essentialsMonthly, help: 'Groceries, utilities, phones, gas, car insurance and repairs, clothes, gifts, fun. Leave out buying a car; that is below.' })}${UI.moneyInput({ id: 'wTravel', label: 'Travel per year', value: plan.spending.travelAnnual, askZero: true, help: 'Active couples often budget $10,000 to $20,000.' })}${UI.moneyInput({ id: 'wDog', label: `${dogName()} per year`, value: plan.spending.dogAnnual, askZero: true, help: 'Food, vet, grooming, boarding: usually $1,500 to $3,000.' })}${carFields('w')}`,

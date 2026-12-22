@@ -109,7 +109,7 @@ const Calc = (() => {
     return { tax: Math.max(0, tax), agi, taxableSS, taxable, deduction };
   }
 
-  function stateTax(stateCode, { ordinary = 0, ltcg = 0, retirementIncome = 0, ss = 0, ages = [60, 60], propertyTax = 0, federalAGI = 0 }) {
+  function stateTax(stateCode, { ordinary = 0, ltcg = 0, retirementIncome = 0, retirementEach = null, ss = 0, ages = [60, 60], propertyTax = 0, federalAGI = 0 }) {
     const S = R.states[stateCode];
     if (!S || !S.incomeTax) return 0;
     if (stateCode === 'NJ') {
@@ -127,9 +127,17 @@ const Calc = (() => {
       const taxable = Math.max(0, totalIncome - exclusion - exemptions - ptDeduction);
       return progressiveTax(taxable, S.brackets);
     }
-    if (stateCode === 'NC') {
-      const taxable = Math.max(0, ordinary + ltcg - S.standardDeductionMFJ);
-      return taxable * S.flatRate;
+    if (stateCode === 'SC') {
+      const each = retirementEach || ages.map(() => retirementIncome / ages.length);
+      let deductions = S.capitalGainDeduction * ltcg;
+      ages.forEach((age, i) => {
+        const cap = age >= 65 ? S.retirementDeduction.from65 : S.retirementDeduction.under65;
+        const retirement = Math.min(num(each[i]), cap);
+        deductions += retirement + (age >= 65 ? Math.max(0, S.age65Deduction - retirement) : 0);
+      });
+      const D = S.incomeAdjustedDeduction;
+      deductions += D.mfj * (1 - clamp((federalAGI - D.start) / D.range, 0, 1));
+      return progressiveTax(Math.max(0, ordinary + ltcg - deductions), S.brackets); // Social Security is not taxed
     }
     return 0;
   }
@@ -422,7 +430,7 @@ const Calc = (() => {
         const fed = federalTax({ ordinary, ltcg: gains, ss, ages: ageTax, year });
         fedTax = fed.tax;
         const propertyTax = sell ? house.newHome * num(scenario.propertyTaxRate, S.propertyTaxRate) * f : num(H.currentPropertyTax, 0) * f;
-        stTax = stateTax(stateCode, { ordinary, ltcg: gains, retirementIncome: w.deferred[0] + w.deferred[1] + pension, ss, ages: ageTax, propertyTax, federalAGI: fed.agi });
+        stTax = stateTax(stateCode, { ordinary, ltcg: gains, retirementIncome: w.deferred[0] + w.deferred[1] + pension, retirementEach: [w.deferred[0] + pensionEach[0], w.deferred[1] + pensionEach[1]], ss, ages: ageTax, propertyTax, federalAGI: fed.agi });
         const magi = fed.agi + (ss - fed.taxableSS); // marketplace MAGI counts all Social Security
         subsidy = plan.assumptions && plan.assumptions.acaSubsidy === false ? 0 : acaSubsidy(magi, benchmarkTotal);
       }
