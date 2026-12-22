@@ -1,6 +1,6 @@
 # One ticker symbol per line. The GitHub Actions job (.github/workflows/prices.yml) fetches
 # a price for each of these a few times a day and writes prices.json for the app.
-# Add the symbols from your parents' statements here. Lines starting with # are ignored.
+# Add the symbols from your statements here. Lines starting with # are ignored.
 VTI
 VOO
 VXUS

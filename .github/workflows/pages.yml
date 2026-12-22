@@ -36,9 +36,13 @@ jobs:
           ref: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.ref }}
       - name: Stamp the offline cache version so phones pick up updates
         run: sed -i "s/retirement-v1/retirement-${GITHUB_SHA::8}/" sw.js
+      - name: Collect only the files the app needs
+        run: |
+          mkdir _site
+          cp -r index.html styles.css sw.js manifest.webmanifest prices.json js icons _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -34,7 +34,7 @@ const RULES = {
       // NJ Retirement Income Exclusion (age 62+), by total income. [upper income limit, max exclusion or share]
       pensionExclusion: { full: 100000, maxFull: 100000, half: 125000, quarter: 150000 },
       personalExemption: 1000, // per person, plus $1,000 extra each at 65+
-      propertyTaxRate: 0.0200,  // effective; NJ average ~2.2%, Ocean County shore towns 1.5%-1.9%
+      propertyTaxRate: 0.0200,  // effective; NJ average ~2.2%, shore towns 1.5%-1.9%
       homeInsurance: 1500,
       salesTax: 0.06625,
       buyerClosingPct: 0.015,

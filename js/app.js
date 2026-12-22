@@ -5,9 +5,9 @@
   const todayYM = () => new Date().toISOString().slice(0, 7);
 
   // ---------- state ----------
-  const DEFAULT_BIRTHDAYS = { Mom: '1965-05-23', Dad: '1956-09-24' };
+  // This file is public: never put anyone's real details in it.
   function defaultPerson(name) {
-    return { name, birthdate: DEFAULT_BIRTHDAYS[name] || '', working: true, salary: 0, contributionAnnual: 0, ssMonthlyFRA: null, ssClaimAge: name === 'Dad' ? 70 : 67,
+    return { name, birthdate: '', working: true, salary: 0, contributionAnnual: 0, ssMonthlyFRA: null, ssClaimAge: name === 'Dad' ? 70 : 67,
       pensionMonthly: 0, pensionStartAge: 65, pensionCola: false, keepWorkingYears: 0, workHealthAnnual: null };
   }
   // null means "not answered yet". Never put example amounts here: the Home screen asks for what is missing.
@@ -52,7 +52,7 @@
     if (p.scenario && p.scenario.state === 'NC') { p.scenario.state = 'SC'; delete p.scenario.propertyTaxRate; delete p.scenario.homeInsurance; }
     const d = defaultPlan();
     for (const k of ['house', 'newHome', 'spending', 'assumptions', 'scenario', 'settings']) p[k] = Object.assign({}, d[k], p[k] || {});
-    p.people = (p.people || []).slice(0, 2).map((x, i) => { const d = defaultPerson(i ? 'Dad' : 'Mom'); const m = Object.assign(d, x); if (!m.birthdate) m.birthdate = DEFAULT_BIRTHDAYS[i ? 'Dad' : 'Mom']; return m; });
+    p.people = (p.people || []).slice(0, 2).map((x, i) => { const d = defaultPerson(i ? 'Dad' : 'Mom'); const m = Object.assign(d, x); return m; });
     while (p.people.length < 2) p.people.push(defaultPerson(p.people.length ? 'Dad' : 'Mom'));
     p.accounts = (p.accounts || []).map(a => Object.assign({ id: uid(), name: '', owner: 0, type: '401k', balance: 0, cash: 0, holdings: [] }, a));
     if (p.scenario.retireDate < todayYM()) p.scenario.retireDate = todayYM();
@@ -120,7 +120,7 @@
   function blankExtras() {
     const m = [], Sp = plan.spending;
     if (Sp.travelAnnual == null) m.push(['Travel per year', 'us']);
-    if (Sp.dogAnnual == null) m.push([`${dogName()}'s costs per year`, 'us']);
+    if (Sp.dogAnnual == null) m.push([`${dogName().replace(/^the /, 'The ')}'s costs per year`, 'us']);
     if (Sp.carPrice == null) m.push(['Cost to replace each car', 'us']);
     return m;
   }
@@ -316,7 +316,7 @@
     const years = UI.readNum(root, prefix + 'CarYears', RULES.defaults.carEveryYears);
     plan.spending.carEveryYears = years >= 1 ? years : RULES.defaults.carEveryYears;
   }
-  function dogName() { return plan.spending.dogName || 'Ginger'; }
+  function dogName() { return plan.spending.dogName || 'the dog'; }
 
   function renderCompare(h) {
     const box = $('#homeCompare'); if (!box) return;
@@ -353,7 +353,7 @@
         <p class="tiny" id="priceNote" style="margin-top:10px"></p></div>
       <div class="card">
         <h2>Accounts</h2>
-        ${plan.accounts.length ? plan.accounts.map(a => `<div class="item" data-acct="${a.id}"><div class="ic">${typeIcon(a.type)}</div><div class="t"><b>${esc(a.name || typeLabel(a.type))}</b><span>${esc(ownerLabel(a.owner))} · ${esc(typeLabel(a.type))}${a.holdings && a.holdings.length ? ` · ${a.holdings.length} fund${a.holdings.length === 1 ? '' : 's'}` : ''}</span></div><div class="amt">${money(Calc.accountValue(a))}</div><span class="chev">›</span></div>`).join('')
+        ${plan.accounts.length ? plan.accounts.map(a => `<div class="item" data-acct="${esc(a.id)}"><div class="ic">${typeIcon(a.type)}</div><div class="t"><b>${esc(a.name || typeLabel(a.type))}</b><span>${esc(ownerLabel(a.owner))} · ${esc(typeLabel(a.type))}${a.holdings && a.holdings.length ? ` · ${a.holdings.length} fund${a.holdings.length === 1 ? '' : 's'}` : ''}</span></div><div class="amt">${money(Calc.accountValue(a))}</div><span class="chev">›</span></div>`).join('')
         : `<p class="muted">No accounts yet. Tap <b>Add an account</b> and enter each 401(k), IRA, brokerage and savings account. You can enter just the balance, or list the funds you own so prices update automatically.</p>`}
       </div>
       <div class="card soft"><h3>By tax type</h3>
@@ -456,8 +456,8 @@
       return `<tr><td class="n">${money(p)}</td><td class="n">${money(c.commission)}</td><td class="n">${money(c.rtf)}</td><td class="n">${money(c.mansion)}</td><td class="n">${money(c.attorney)}</td><td class="n"><b>${money(c.price - c.sellingCosts)}</b></td></tr>`;
     }).join('');
     root.innerHTML = `
-      <div class="card"><h2>Our house in Toms River</h2>
-        <p class="help">Prices in Toms River vary a lot by neighborhood and waterfront. Give a low and a high guess; the slider on the Home screen moves between them.</p>
+      <div class="card"><h2>Our house now</h2>
+        <p class="help">Prices vary a lot by neighborhood and by how close you are to the water. Give a low and a high guess; the slider on the Home screen moves between them.</p>
         <div class="row">${UI.moneyInput({ id: 'hLow', label: 'Lowest likely sale price', value: H.saleLow })}${UI.moneyInput({ id: 'hHigh', label: 'Highest likely sale price', value: H.saleHigh })}</div>
         ${UI.moneyInput({ id: 'hMort', label: 'Mortgage still owed (0 if paid off)', value: H.mortgageBalance, askZero: true })}
         ${UI.moneyInput({ id: 'hPaid', label: 'What you originally paid for the house', value: H.purchasePrice, help: 'Needed to figure out the tax on the sale. The first $500,000 of profit is tax-free for a married couple.' })}
@@ -531,7 +531,7 @@
         <p class="help">Add up a few months of bank and credit card statements. Do <b>not</b> include income taxes, health insurance or house costs (property tax, insurance, HOA, mortgage); the app adds those itself.</p>
         ${UI.moneyInput({ id: 'sEss', label: 'Everyday living per month', value: Sp.essentialsMonthly, help: 'Groceries, utilities, phones, gas, car insurance and repairs, clothes, gifts, eating out, hobbies, everything normal. Leave out buying a car; that is below.' })}
         ${UI.moneyInput({ id: 'sTravel', label: 'Travel per year', value: Sp.travelAnnual, askZero: true, help: 'A 2-week road trip is about $2,500 to $5,000; 10 days in Europe about $7,000 to $10,000 for two. Active couples often budget $10,000 to $20,000 a year.' })}
-        <div class="row">${UI.textInput({ id: 'sDogName', label: 'Dog\'s name', value: Sp.dogName || 'Ginger' })}${UI.moneyInput({ id: 'sDog', label: 'Dog costs per year', value: Sp.dogAnnual, askZero: true, help: 'Food, vet, grooming, boarding: usually $1,500 to $3,000.' })}</div>
+        <div class="row">${UI.textInput({ id: 'sDogName', label: 'Dog\'s name', value: Sp.dogName || '' })}${UI.moneyInput({ id: 'sDog', label: 'Dog costs per year', value: Sp.dogAnnual, askZero: true, help: 'Food, vet, grooming, boarding: usually $1,500 to $3,000.' })}</div>
         ${carFields('s')}
         ${UI.moneyInput({ id: 'sOther', label: 'Anything else per year (helping kids, big purchases, charity)', value: Sp.otherAnnual })}
         <div class="btn-row"><button class="btn" id="usSave">Save</button></div>
@@ -563,7 +563,7 @@
         const med = UI.readMoney(root, 'pMed' + i); p.medicareMonthly = med > 0 ? med : undefined;
       });
       plan.spending.essentialsMonthly = UI.readMoney(root, 'sEss'); plan.spending.travelAnnual = UI.readMoneyOrBlank(root, 'sTravel');
-      plan.spending.dogAnnual = UI.readMoneyOrBlank(root, 'sDog'); readCar(root, 's'); plan.spending.dogName = UI.readText(root, 'sDogName') || 'Ginger'; plan.spending.otherAnnual = UI.readMoney(root, 'sOther');
+      plan.spending.dogAnnual = UI.readMoneyOrBlank(root, 'sDog'); readCar(root, 's'); plan.spending.dogName = UI.readText(root, 'sDogName'); plan.spending.otherAnnual = UI.readMoney(root, 'sOther');
       save(); UI.toast('Saved'); show('home');
     };
   }
@@ -635,7 +635,7 @@
   }
   async function copyLink(url) {
     try { await navigator.clipboard.writeText(url); UI.toast('Link copied. Paste it into a text or email to yourself, then open it on the other device.', 6000); }
-    catch (e) { UI.sheet(`<h2>Copy this link</h2><p class="help">Select all of it and copy, then open it on the other device.</p><textarea class="input" rows="6" readonly>${esc(url)}</textarea><div class="btn-row"><button class="btn" onclick="UI.closeSheet()">Done</button></div>`); }
+    catch (e) { UI.sheet(`<h2>Copy this link</h2><p class="help">Select all of it and copy, then open it on the other device.</p><textarea class="input" rows="6" readonly>${esc(url)}</textarea><div class="btn-row"><button class="btn" id="copyDone">Done</button></div>`); $('#copyDone').onclick = UI.closeSheet; }
   }
 
   // ---------- WIZARD ----------
@@ -662,12 +662,12 @@
           setSimple('Roth IRAs', 2, 'roth', UI.readMoney(r, 'wRoth')); setSimple('Investment account', 2, 'brokerage', UI.readMoney(r, 'wBrok')); setSimple('Savings and cash', 2, 'savings', UI.readMoney(r, 'wCash'));
         }
       } },
-    { title: 'Your house', body: () => `<p class="help">Toms River prices vary a lot. Give a low and a high guess; you can slide between them on the Home screen.</p><div class="row">${UI.moneyInput({ id: 'wLow', label: 'Lowest likely sale price', value: plan.house.saleLow })}${UI.moneyInput({ id: 'wHigh', label: 'Highest likely sale price', value: plan.house.saleHigh })}</div>${UI.moneyInput({ id: 'wMort', label: 'Mortgage still owed (0 if paid off)', value: plan.house.mortgageBalance, askZero: true })}<div class="row">${UI.moneyInput({ id: 'wPaid', label: 'What you paid for it', value: plan.house.purchasePrice })}${UI.moneyInput({ id: 'wImp', label: 'Major improvements since', value: plan.house.improvements })}</div>`,
+    { title: 'Your house', body: () => `<p class="help">Give a low and a high guess; you can slide between them on the Home screen.</p><div class="row">${UI.moneyInput({ id: 'wLow', label: 'Lowest likely sale price', value: plan.house.saleLow })}${UI.moneyInput({ id: 'wHigh', label: 'Highest likely sale price', value: plan.house.saleHigh })}</div>${UI.moneyInput({ id: 'wMort', label: 'Mortgage still owed (0 if paid off)', value: plan.house.mortgageBalance, askZero: true })}<div class="row">${UI.moneyInput({ id: 'wPaid', label: 'What you paid for it', value: plan.house.purchasePrice })}${UI.moneyInput({ id: 'wImp', label: 'Major improvements since', value: plan.house.improvements })}</div>`,
       save: (r) => { const H = plan.house; [H.saleLow, H.saleHigh] = readRange(r, 'wLow', 'wHigh'); H.saleGuess = midpoint(H.saleLow, H.saleHigh); plan.scenario.salePrice = H.saleGuess; H.mortgageBalance = UI.readMoneyOrBlank(r, 'wMort'); H.purchasePrice = UI.readMoney(r, 'wPaid'); H.improvements = UI.readMoney(r, 'wImp'); } },
     { title: 'The next home', body: () => `<div class="field"><span class="label">Where are you leaning?</span>${UI.choices({ name: 'wState', value: plan.scenario.state, options: [{ value: 'NJ', label: 'New Jersey' }, { value: 'SC', label: 'South Carolina' }, { value: 'FL', label: 'Florida' }] })}</div><p class="help">Price range you would shop in:</p><div class="row">${UI.moneyInput({ id: 'wNLow', label: 'Lowest', value: plan.newHome.priceLow })}${UI.moneyInput({ id: 'wNHigh', label: 'Highest', value: plan.newHome.priceHigh })}</div>`,
       save: (r) => { const NH = plan.newHome; [NH.priceLow, NH.priceHigh] = readRange(r, 'wNLow', 'wNHigh'); plan.scenario.newHomePrice = midpoint(NH.priceLow, NH.priceHigh); },
       after: (r) => UI.wireChoices(r, (n, v) => { plan.scenario.state = v; }) },
-    { title: 'What you spend', body: () => `<p class="help">Look at a few months of statements. Do <b>not</b> include income taxes, health insurance or house costs (we add those).</p>${UI.moneyInput({ id: 'wEss', label: 'Everyday living per month', value: plan.spending.essentialsMonthly, help: 'Groceries, utilities, phones, gas, car insurance and repairs, clothes, gifts, fun. Leave out buying a car; that is below.' })}${UI.moneyInput({ id: 'wTravel', label: 'Travel per year', value: plan.spending.travelAnnual, askZero: true, help: 'Active couples often budget $10,000 to $20,000.' })}${UI.moneyInput({ id: 'wDog', label: `${dogName()} per year`, value: plan.spending.dogAnnual, askZero: true, help: 'Food, vet, grooming, boarding: usually $1,500 to $3,000.' })}${carFields('w')}`,
+    { title: 'What you spend', body: () => `<p class="help">Look at a few months of statements. Do <b>not</b> include income taxes, health insurance or house costs (we add those).</p>${UI.moneyInput({ id: 'wEss', label: 'Everyday living per month', value: plan.spending.essentialsMonthly, help: 'Groceries, utilities, phones, gas, car insurance and repairs, clothes, gifts, fun. Leave out buying a car; that is below.' })}${UI.moneyInput({ id: 'wTravel', label: 'Travel per year', value: plan.spending.travelAnnual, askZero: true, help: 'Active couples often budget $10,000 to $20,000.' })}${UI.moneyInput({ id: 'wDog', label: 'Dog costs per year', value: plan.spending.dogAnnual, askZero: true, help: 'Food, vet, grooming, boarding: usually $1,500 to $3,000.' })}${carFields('w')}`,
       save: (r) => { plan.spending.essentialsMonthly = UI.readMoney(r, 'wEss'); plan.spending.travelAnnual = UI.readMoneyOrBlank(r, 'wTravel'); plan.spending.dogAnnual = UI.readMoneyOrBlank(r, 'wDog'); readCar(r, 'w'); } },
     { title: 'Answers saved', body: () => missingItems().length ? `<p>Your answers are saved. The Home screen lists what is still needed:</p><ul>${missingItems().map(([t]) => `<li>${esc(t)}</li>`).join('')}</ul><p>Fill those in when you have them and the monthly amount will appear.</p>` : `<p>Your plan is ready. The Home screen shows how much you could spend each month, and sliders let you try different retirement dates, house prices and states.</p><p>Next steps when you have time: list the actual funds in each account (Our Money) so prices update, and read the Advice section, starting with "Start here".</p>`, save: () => {} }
   ];

@@ -68,8 +68,8 @@ const poor = Calc.headline({ ...plan, accounts: [], spending: { essentialsMonthl
 assert.ok(poor.status === 'bad' && poor.actualSim.ranOutAge != null, 'runs out when spending far exceeds means');
 console.log('All calc tests passed');
 
-// Real ages: one spouse already 70 (born 1956), the other 61 (born 1965)
-const plan2 = { ...plan, people: [{ name: 'Mom', birthdate: '1965-05-23', salary: 85000, ssMonthlyFRA: 2400 }, { name: 'Dad', birthdate: '1956-09-24', salary: 120000, ssMonthlyFRA: 3000 }] };
+// Age gap: one spouse already 70 (born 1956), the other 61 (born 1965)
+const plan2 = { ...plan, people: [{ name: 'Mom', birthdate: '1965-06-15', salary: 85000, ssMonthlyFRA: 2400 }, { name: 'Dad', birthdate: '1956-06-15', salary: 120000, ssMonthlyFRA: 3000 }] };
 const r2 = Calc.simulate(plan2, { ...sc, retireDate: '2026-12', claimAge1: 65 });
 near(r2.rows[0].ssEach[1], 3000 * Calc.ssFactor(1956, 70) * 12 * r2.rows[0].f, 1, 'a 70-year-old collects at the age-70 rate whatever chip is chosen');
 assert.strictEqual(r2.rows[0].ssEach[0], 0, 'the 61-year-old has not started yet');

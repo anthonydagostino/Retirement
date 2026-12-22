@@ -1,7 +1,7 @@
 # Our Retirement Plan
 
 A simple, private retirement planner built for two people who are about to retire, sell a house in
-Toms River, NJ, downsize somewhere in New Jersey, South Carolina or Florida, travel a lot, and bring
+New Jersey, downsize somewhere in New Jersey, South Carolina or Florida, travel a lot, and bring
 the dog. It answers one question on the first screen:
 
 > **If we stop working on this date, how much could we spend each month, after taxes, health
@@ -73,7 +73,7 @@ Browsers cannot call Yahoo Finance directly, so prices come from three layers:
 
 1. **`prices.json`**, refreshed a few times a day by the GitHub Actions workflow
    `.github/workflows/prices.yml` (it runs `scripts/fetch_prices.py` over the symbols in
-   `symbols.txt`). Add your parents' fund symbols to `symbols.txt`. Scheduled workflows only run on
+   `symbols.txt`). Add the fund symbols you own to `symbols.txt`. Scheduled workflows only run on
    the repository's **default branch**.
 2. Optional free API keys pasted under **More**: Finnhub (stocks and ETFs, live) and Alpha Vantage
    (mutual fund prices, once a day, 25 lookups per day).
@@ -85,6 +85,13 @@ Browsers cannot call Yahoo Finance directly, so prices come from three layers:
 each price update. One-time setup in the repository:
 **Settings > Pages > Build and deployment > Source: GitHub Actions**. The site then lives at
 `https://<user>.github.io/<repo>/`.
+
+## Privacy
+
+The code and the published site are public, so never commit anyone's real details (names, birthdays,
+addresses, balances). Everything typed into the app stays in that browser's storage. A content security
+policy in `index.html` stops the page from contacting anything except this site and the two optional
+price services, and only the files the app needs are published.
 
 ## Files
 

@@ -15,7 +15,7 @@ const ADVICE = [
 <p>You do not need to be good with money or technology to do this well. You just need honest numbers and a little patience.</p>`
 },
 {
-  id: 'house', icon: '🏠', title: 'Selling the Toms River house, step by step',
+  id: 'house', icon: '🏠', title: 'Selling the New Jersey house, step by step',
   body: `
 <p>The house is the biggest piece of this plan, so here is exactly what happens to the money.</p>
 <p><b>What comes out of the sale price (New Jersey, 2026):</b></p>
@@ -29,9 +29,9 @@ const ADVICE = [
 <div class="callout"><b>Rule of thumb</b> Expect to keep about <b>93% to 94%</b> of the sale price before paying off any mortgage. On $1,200,000 that is roughly $1,120,000.</div>
 <p><b>Taxes on the sale.</b> Because it has been your main home for at least 2 of the last 5 years, the first <b>$500,000 of profit is tax-free</b> for a married couple. "Profit" means sale price, minus selling costs, minus what you paid plus major improvements (new roof, kitchen, additions). Dig out old records of improvements; every dollar you can document lowers any tax. Profit above $500,000 is taxed at 15% federally plus NJ income tax.</p>
 <p><b>The "exit tax" is not really a tax.</b> If you still live in the house when you sell it, you are NJ residents at closing and nothing extra is withheld. The exit tax only applies to people who already moved out of state before selling, and even then it is just a prepayment that gets refunded at tax time.</p>
-<p><b>What is the house actually worth?</b> Toms River prices vary a lot: inland 4-bedrooms mostly sell for $500,000 to $900,000, while waterfront and lagoon homes go for $1,100,000 to $1,500,000 and more. Get two or three agents to give you a written estimate, and look at what sold on your street in the last 6 months. Use the slider on the Home screen to see how much the answer changes between $1,000,000 and $1,400,000.</p>
+<p><b>What is the house actually worth?</b> Prices vary a lot even within one town, especially near the water. Get two or three agents to give you a written estimate, and look at what sold on your street in the last 6 months. Use the slider on the Home screen to see how much the answer changes between your low and high price.</p>
 <p><b>Timing tip:</b> if your agent thinks the house will sell right around $1,000,000, a price of $999,000 can net you more than $1,020,000 once the 1% fee is counted.</p>
-<p class="src">Sources: NJ Division of Taxation, Realty Transfer Fee schedule and Graduated Percent Fee notice (P.L. 2025, c.69); IRS Topic 701 and Publication 523; Clever 2026 NJ commission survey; Zillow and Realtytrac Toms River data (fall 2026).</p>`
+<p class="src">Sources: NJ Division of Taxation, Realty Transfer Fee schedule and Graduated Percent Fee notice (P.L. 2025, c.69); IRS Topic 701 and Publication 523; Clever 2026 NJ commission survey.</p>`
 },
 {
   id: 'ss', icon: '🗓️', title: 'Social Security: when should each of you take it?',
@@ -132,14 +132,14 @@ const ADVICE = [
 <tr><td>Home insurance</td><td>about $1,300 to $1,900</td><td>about $3,100 to $3,500, more on the coast, plus flood insurance</td><td>about $4,000 to $8,000+, plus flood insurance ($900+)</td></tr>
 <tr><td>Cost of living (US = 100)</td><td>119</td><td>92</td><td>101</td></tr>
 <tr><td>Car insurance</td><td>high (about $2,800)</td><td>high (about $2,000 to $3,400)</td><td>very high (about $4,000)</td></tr></table>
-<p style="margin-top:10px"><b>If you stay in New Jersey</b> (near family, doctors, friends): the property tax hurts, but seniors get real help. <b>Stay NJ</b> (new in 2026) pays back up to 50% of property taxes for homeowners 65+, up to $6,500 a year if income is under $100,000 (less up to $200,000). <b>ANCHOR</b> pays $1,500 for homeowners with income under $150,000. <b>Senior Freeze</b> locks in your property tax at the level of the year you qualify (65+, income under about $172,000). Together these can cut a $10,000 bill nearly in half. A 55+ community in Ocean County typically costs $325,000 to $550,000.</p>
+<p style="margin-top:10px"><b>If you stay in New Jersey</b> (near family, doctors, friends): the property tax hurts, but seniors get real help. <b>Stay NJ</b> (new in 2026) pays back up to 50% of property taxes for homeowners 65+, up to $6,500 a year if income is under $100,000 (less up to $200,000). <b>ANCHOR</b> pays $1,500 for homeowners with income under $150,000. <b>Senior Freeze</b> locks in your property tax at the level of the year you qualify (65+, income under about $172,000). Together these can cut a $10,000 bill nearly in half. A 55+ community near the Shore typically costs $325,000 to $550,000.</p>
 <p><b>If you move to South Carolina:</b> the lowest cost of living of the three, mild winters, beaches or mountains. Two forms to file with the county: the <b>4% legal residence</b> rate (without it, property tax is much higher) and, at 65 after a full calendar year living there, the <b>homestead exemption</b>, which takes at least $50,000 off the taxed value. The state also charges a yearly property tax on cars. Near the coast, get a home and flood insurance quote before you make an offer. Rough 2026 prices: Greenville $305,000, Aiken $320,000, Myrtle Beach $325,000 to $350,000, Charleston area $425,000, Bluffton (near Hilton Head) $500,000 to $520,000.</p>
 <p><b>If you move to Florida:</b> no income tax and great winters, but <b>insurance is the catch</b>. Get an actual insurance quote for any specific house before you make an offer; coastal, older-roof and condo buildings can run $10,000 a year or more. New 2026 rule to know: Florida voters passed a big new property tax break (Amendment 3), but people who move there <b>after January 1, 2027</b> only get the normal $50,000 homestead exemption for their first 5 years. Condos over 25 years old now face mandatory inspections and reserve rules that have caused large special assessments; ask for the inspection report and reserve study before buying. Median prices: The Villages $360,000 to $380,000, Tampa $405,000, Sarasota $490,000, St. Augustine about $420,000, Naples $780,000.</p>
 <p><b>Do not forget:</b> moving a 3 to 4 bedroom house costs about $4,000 to $7,700 (to SC) or $9,000 (to FL). And try a place for a month in the off-season (August in Florida or South Carolina) before you buy.</p>
 <p class="src">Sources: NJ Treasury (Stay NJ, ANCHOR, Senior Freeze pages, 2026); SC Department of Revenue and county pages; Florida DOR and county property appraisers; Insurify, NerdWallet, LendingTree, Bankrate, Experian and ValuePenguin 2026 insurance averages; C2ER cost-of-living index Q1 2026; Florida Realtors, SC Realtors and Zillow (2026); moveBuddha and FreightWaves 2026 moving costs.</p>`
 },
 {
-  id: 'travel', icon: '🧳', title: 'Travel (with Ginger)',
+  id: 'travel', icon: '🧳', title: 'Travel (with the dog)',
   body: `
 <p>You said you want to travel a lot, so put a real number on it and the plan will protect it.</p>
 <ul>
@@ -148,7 +148,7 @@ const ADVICE = [
 <li><b>A 7-night cruise for two:</b> about $2,000 to $5,000 all in.</li>
 <li>Many active retired couples budget <b>$10,000 to $20,000 a year</b> for travel. Enter your number under About Us.</li>
 </ul>
-<p><b>Ginger changes the math a little.</b> Boarding runs about $40 to $65 a night, so a 2-week trip without her costs $600 to $900 extra, and flying with a dog adds about $125 each way (and only small dogs can fly in the cabin). Road trips and RV trips are the dog-friendly bargain, and many hotel chains now allow dogs for $25 to $75 a night. Keeping a dog costs about $1,500 to $3,000 a year for food, vet visits and grooming, more as she ages. The app includes this as its own line.</p>
+<p><b>A dog changes the math a little.</b> Boarding runs about $40 to $65 a night, so leaving the dog home for a 2-week trip costs $600 to $900 extra, and flying with a dog adds about $125 each way (and only small dogs can fly in the cabin). Road trips and RV trips are the dog-friendly bargain, and many hotel chains now allow dogs for $25 to $75 a night. Keeping a dog costs about $1,500 to $3,000 a year for food, vet visits and grooming, more with age. The app includes this as its own line.</p>
 <p><b>Spend it early.</b> Health, not money, is what usually ends the travel years. Front-load the big trips into your 60s and early 70s; the app already assumes you will travel less after 75 and 85.</p>
 <p><b>Medical note:</b> Medicare generally does not cover you outside the U.S. Medigap plans C, D, F, G, M and N include some foreign emergency coverage (80% up to $50,000 lifetime). For big overseas trips, buy travel medical insurance; it is cheap.</p>
 <p class="src">Sources: Rover 2026 boarding prices; AAA and NerdWallet 2026 trip cost guides; Medicare.gov (travel outside the U.S.).</p>`
