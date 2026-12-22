@@ -127,9 +127,7 @@ const RULES = {
     maintenancePct: 0.01, // of home value per year
     hoaMonthly: 0,
     travelTaper: [[75, 1.0], [85, 0.6], [200, 0.3]], // share of travel budget by age ("go-go, slow-go, no-go")
-    dogAnnual: 2500,
     carCount: 2,          // how many cars they keep (1 or 2)
-    carPrice: 35000,      // cost to replace each car after trade-in, today's dollars
     carEveryYears: 10,    // how often each car is replaced
     taxableGainShare: 0.5, // share of a brokerage withdrawal that is taxable gain
     contributionGrowth: 0.0
