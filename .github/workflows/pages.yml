@@ -6,6 +6,11 @@ on:
   push:
     branches: [main, master, 'claude/**']
     paths-ignore: ['README.md']
+  # The price job's commits do not trigger the push event above (GitHub skips pushes made with
+  # the built-in token), so republish whenever that job finishes.
+  workflow_run:
+    workflows: ['Update prices']
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -19,12 +24,16 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # After a price update, publish the newest commit on the default branch.
+          ref: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.ref }}
       - name: Stamp the offline cache version so phones pick up updates
         run: sed -i "s/retirement-v1/retirement-${GITHUB_SHA::8}/" sw.js
       - uses: actions/configure-pages@v5

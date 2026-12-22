@@ -76,7 +76,8 @@ Browsers cannot call Yahoo Finance directly, so prices come from three layers:
 
 ## Publishing (GitHub Pages)
 
-`.github/workflows/pages.yml` publishes the site on every push. One-time setup in the repository:
+`.github/workflows/pages.yml` publishes the site on every push and after
+each price update. One-time setup in the repository:
 **Settings > Pages > Build and deployment > Source: GitHub Actions**. The site then lives at
 `https://<user>.github.io/<repo>/`.
 
