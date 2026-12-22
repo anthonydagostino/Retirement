@@ -298,6 +298,8 @@ const Calc = (() => {
     const travel = num(Sp.travelAnnual, 0);
     const dog = num(Sp.dogAnnual, 0);
     const otherAnnual = num(Sp.otherAnnual, 0);
+    // one car: its replacement cost spread evenly over the years between purchases
+    const carAnnual = num(Sp.carPrice, 0) / Math.max(1, num(Sp.carEveryYears, R.defaults.carEveryYears));
     const lifestyleToday = essentials + travel + dog + otherAnnual;
 
     // housing costs (today's dollars, annual)
@@ -380,6 +382,7 @@ const Calc = (() => {
       if (opts.lifestyleAnnual != null) lifestyle = opts.lifestyleAnnual * f;
       else lifestyle = (essentials + travel * taper + dog + otherAnnual) * f;
       const housing = housingAnnual * f;
+      const car = carAnnual * f;
       const health = people.map((p, i) => healthCostPerson(p, ageStart[i], stateCode, f, hf, working[i]));
       let healthTotal = health.reduce((s, h) => s + h.total, 0);
       const benchmarkTotal = health.reduce((s, h) => s + (h.eligibleForSubsidy ? h.benchmark : 0), 0);
@@ -397,7 +400,7 @@ const Calc = (() => {
       let fedTax = 0, stTax = 0, subsidy = 0;
       let w = { cash: 0, taxable: 0, deferred: [0, 0], roth: 0 }, shortfall = 0, surplus = 0;
       for (let iter = 0; iter < 8; iter++) {
-        const spendNeed = lifestyle + housing + (healthTotal - subsidy) + fedTax + stTax;
+        const spendNeed = lifestyle + housing + car + (healthTotal - subsidy) + fedTax + stTax;
         let need = spendNeed - ss - pension - wages;
         w = { cash: 0, taxable: 0, deferred: [0, 0], roth: 0 }; shortfall = 0; surplus = 0;
         // RMDs come out whether needed or not
@@ -433,7 +436,7 @@ const Calc = (() => {
       rows.push({
         t, year, ageStart, f,
         ss, ssEach, pension, pensionEach, wages, fromSavings, rmd: rmd[0] + rmd[1],
-        lifestyle, housing, health: healthTotal, subsidy, fedTax, stTax,
+        lifestyle, housing, car, health: healthTotal, subsidy, fedTax, stTax,
         withdrawals: w, shortfall, surplus,
         balanceStart: balanceAfter + fromSavings - surplus,
         balanceEnd: balanceAfter * (1 + r),

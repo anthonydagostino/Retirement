@@ -32,7 +32,7 @@ device. **Save a backup file** on the same screen keeps a copy.
 ## What goes in
 
 - **About Us:** names, birthdays, pay, Social Security estimates (from ssa.gov/myaccount), pensions,
-  monthly spending, travel budget, dog budget.
+  monthly spending, travel budget, dog budget, car replacement.
 - **Our Money:** each 401(k), IRA, Roth, brokerage and savings account. Enter just a balance, or list
   the funds and share counts so prices update automatically.
 - **House:** likely sale price range for the current house, mortgage, purchase price and
@@ -52,6 +52,7 @@ device. **Save a backup file** on the same screen keeps a copy.
 - NJ seller costs: commission, Realty Transfer Fee with the 62+ senior discount, the 1% Graduated
   Percent Fee on sales over $1,000,000 (seller pays since July 2025), attorney, the $500,000
   capital-gain exclusion, buyer closing costs and moving.
+- One car, replaced on a schedule (default $35,000 every 10 years, saved for evenly each year).
 - Housing costs by state (property tax rate, insurance, HOA, upkeep), travel tapering after 75 and
   85, inflation, and portfolio growth. Withdrawals come from cash, then brokerage, then 401(k)/IRA,
   then Roth.

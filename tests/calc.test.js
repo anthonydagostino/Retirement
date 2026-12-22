@@ -70,3 +70,11 @@ assert.strictEqual(r2.rows[0].ssEach[0], 0, 'the 61-year-old has not started yet
 const r3 = Calc.simulate({ ...plan2, people: [plan2.people[0], { ...plan2.people[1], ssCollectingMonthly: 3900 }] }, { ...sc, retireDate: '2026-12' });
 near(r3.rows[0].ssEach[1], 3900 * 12 * r3.rows[0].f, 1, 'already-collecting amount is used as is');
 console.log('Age-specific tests passed');
+
+// One car: replacement cost is spread over the years and lowers what is left to spend
+const carPlan = { ...plan, spending: { ...plan.spending, carPrice: 35000, carEveryYears: 10 } };
+const carRow = Calc.simulate(carPlan, sc).rows[5];
+near(carRow.car, 3500 * carRow.f, 1, 'car set-aside rises with inflation');
+near(h.spendAnnual - Calc.solveSpendable(carPlan, sc).annual, 3500, 5, 'car lowers spendable by its yearly cost');
+assert.strictEqual(Calc.simulate({ ...plan, spending: { ...plan.spending, carPrice: 0 } }, sc).rows[0].car, 0, 'no car cost when set to 0');
+console.log('Car tests passed');
