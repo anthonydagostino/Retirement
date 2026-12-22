@@ -52,7 +52,8 @@ device. **Save a backup file** on the same screen keeps a copy.
 - NJ seller costs: commission, Realty Transfer Fee with the 62+ senior discount, the 1% Graduated
   Percent Fee on sales over $1,000,000 (seller pays since July 2025), attorney, the $500,000
   capital-gain exclusion, buyer closing costs and moving.
-- One car, replaced on a schedule (default $35,000 every 10 years, saved for evenly each year).
+- One or two cars, replaced on a schedule (default two, $35,000 each every 10 years, saved for
+  evenly each year).
 - Housing costs by state (property tax rate, insurance, HOA, upkeep), travel tapering after 75 and
   85, inflation, and portfolio growth. Withdrawals come from cash, then brokerage, then 401(k)/IRA,
   then Roth.

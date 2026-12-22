@@ -71,10 +71,12 @@ const r3 = Calc.simulate({ ...plan2, people: [plan2.people[0], { ...plan2.people
 near(r3.rows[0].ssEach[1], 3900 * 12 * r3.rows[0].f, 1, 'already-collecting amount is used as is');
 console.log('Age-specific tests passed');
 
-// One car: replacement cost is spread over the years and lowers what is left to spend
-const carPlan = { ...plan, spending: { ...plan.spending, carPrice: 35000, carEveryYears: 10 } };
+// Cars: replacement cost is spread over the years and lowers what is left to spend
+const carPlan = { ...plan, spending: { ...plan.spending, carCount: 1, carPrice: 35000, carEveryYears: 10 } };
 const carRow = Calc.simulate(carPlan, sc).rows[5];
 near(carRow.car, 3500 * carRow.f, 1, 'car set-aside rises with inflation');
 near(h.spendAnnual - Calc.solveSpendable(carPlan, sc).annual, 3500, 5, 'car lowers spendable by its yearly cost');
 assert.strictEqual(Calc.simulate({ ...plan, spending: { ...plan.spending, carPrice: 0 } }, sc).rows[0].car, 0, 'no car cost when set to 0');
+const twoCars = { ...carPlan, spending: { ...carPlan.spending, carCount: 2 } };
+near(Calc.simulate(twoCars, sc).rows[5].car, 2 * carRow.car, 1, 'two cars cost twice as much');
 console.log('Car tests passed');

@@ -298,8 +298,8 @@ const Calc = (() => {
     const travel = num(Sp.travelAnnual, 0);
     const dog = num(Sp.dogAnnual, 0);
     const otherAnnual = num(Sp.otherAnnual, 0);
-    // one car: its replacement cost spread evenly over the years between purchases
-    const carAnnual = num(Sp.carPrice, 0) / Math.max(1, num(Sp.carEveryYears, R.defaults.carEveryYears));
+    // cars: replacement cost spread evenly over the years between purchases
+    const carAnnual = num(Sp.carCount, R.defaults.carCount) * num(Sp.carPrice, 0) / Math.max(1, num(Sp.carEveryYears, R.defaults.carEveryYears));
     const lifestyleToday = essentials + travel + dog + otherAnnual;
 
     // housing costs (today's dollars, annual)
