@@ -156,18 +156,47 @@
     const age = Calc.ageOn(plan.people[i].birthdate, new Date());
     return [Math.min(840, Math.max(744, Math.ceil(num(age) * 12))), 840];
   }
-  function claimHelp(i) {
-    const p = plan.people[i], sc = plan.scenario, name = esc(personName(i));
-    const chosen = num(sc['claimAge' + i], 67), used = Calc.claimAgeUsed(plan, sc, i), moved = used - chosen > 0.06;
-    const birth = Calc.parseDate(p.birthdate);
+  // draft: the plan with amounts typed on the current page but not saved yet
+  function claimHelp(i, draft = plan) {
+    const p = draft.people[i], sc = plan.scenario, name = esc(personName(i));
+    if (num(p.ssCollectingMonthly) > 0) return `<span class="payment">${money(p.ssCollectingMonthly)} a month</span> Already collecting, so this age is not used.`;
+    const chosen = num(sc['claimAge' + i], 67), used = Calc.claimAgeUsed(draft, sc, i), moved = used - chosen > 0.06;
+    const birth = Calc.parseDate(p.birthdate), full = Calc.fullRetirementAge(birth ? birth.getFullYear() : 1962);
+    const amount = Calc.monthlyBenefit(draft, i, used), fullAmount = Calc.monthlyBenefit(draft, i, full);
     const parts = [];
-    if (moved) parts.push(`${name} would still be working at ${ageText(chosen)}, so the plan starts it at <b>${ageText(used)}</b>.`);
+    if (amount > 0) {
+      parts.push(`<span class="payment">${money(amount)} a month</span>`);
+      const gap = Math.round(fullAmount - amount);
+      if (Math.abs(gap) >= 1) parts.push(`That is ${money(Math.abs(gap))} a month ${gap > 0 ? 'less' : 'more'} than starting at ${ageText(full)}, for life.`);
+      if (amount > num(p.ssMonthlyFRA) * Calc.ssFactor(birth ? birth.getFullYear() : 1962, used) + 1) parts.push(`This includes extra based on ${esc(personName(1 - i))}'s record.`);
+    } else parts.push('<b>Enter the monthly amount at full retirement age (under About Us) to see the payment.</b>');
     if (birth) parts.push(`Checks start around ${dateLong(Calc.addMonths(birth, Math.round(used * 12)))}.`);
-    const amount = Calc.monthlyBenefit(plan, i, used);
-    parts.push(amount > 0 ? `About <b>${money(amount)}</b> a month in today's dollars.` : `Add ${name}'s Social Security amount under About Us to see the check.`);
+    if (moved) parts.push(`${name} would still be working at ${ageText(chosen)}, so the plan starts it at <b>${ageText(used)}</b>.`);
+    if (amount > 0) parts.push("In today's dollars.");
     return parts.join(' ');
   }
-  function ssControl(i) {
+  // The same starting-age control is used on Home (s), About Us (p) and in setup (w)
+  function wireClaims(root, prefix, onChange, getDraft) {
+    [0, 1].forEach(i => {
+      const el = $(`#${prefix}Claim${i}`, root); if (!el) return;
+      const val = $(`#${prefix}Claim${i}Val`, root), sub = $(`#${prefix}Claim${i}Sub`, root);
+      const set = (m) => { el.value = m; plan.scenario['claimAge' + i] = +el.value / 12; val.textContent = ageText(+el.value / 12); refresh(); };
+      const refresh = () => { sub.innerHTML = claimHelp(i, getDraft ? getDraft() : plan); onChange && onChange(); };
+      el.addEventListener('input', () => set(el.value));
+      el.addEventListener('change', save);
+      root.querySelectorAll(`[data-claim="${i}"]`).forEach(b => b.onclick = () => { set(b.dataset.m); save(); });
+      val.addEventListener('click', () => {
+        const typed = prompt('Type an age, such as 64 or 64.5:', +(el.value / 12).toFixed(2));
+        if (typed == null) return;
+        set(Calc.clamp(Math.round(num(String(typed).replace(/[^0-9.]/g, ''), el.value / 12) * 12), +el.min, +el.max)); save();
+      });
+      if (getDraft) [0, 1].forEach(j => [`SS${j}`, `SSNow${j}`].forEach(id => $('#' + prefix + id, root).addEventListener('input', refresh)));
+    });
+  }
+  function ssDraft(root, prefix) {
+    return { ...plan, people: plan.people.map((p, i) => ({ ...p, ssMonthlyFRA: UI.readMoneyOrBlank(root, `${prefix}SS${i}`), ssCollectingMonthly: UI.readMoney(root, `${prefix}SSNow${i}`) })) };
+  }
+  function ssControl(i, prefix = 's') {
     const p = plan.people[i], sc = plan.scenario;
     const age = Calc.ageOn(p.birthdate, new Date());
     if (num(p.ssCollectingMonthly) > 0) return `<div class="field"><span class="label">${esc(personName(i))}'s Social Security</span><p class="help">Already collecting ${money(p.ssCollectingMonthly)} a month. Yearly raises are added automatically.</p></div>`;
@@ -175,7 +204,7 @@
     const [min, max] = claimRange(i), full = Calc.fullRetirementAge((Calc.parseDate(p.birthdate) || new Date(1962, 0, 1)).getFullYear());
     const value = Calc.clamp(Math.round(num(sc['claimAge' + i], 67) * 12), min, max);
     const quick = [[744, '62'], [780, '65'], [Math.round(full * 12), `${ageText(full)} (full)`], [840, '70']].filter(([m]) => m >= min);
-    return `<div style="margin-bottom:18px">${UI.sliderField({ id: 'sClaim' + i, label: `${personName(i)} starts Social Security at`, min, max, step: 1, value, format: m => ageText(m / 12), sub: claimHelp(i) })}
+    return `<div style="margin-bottom:18px">${UI.sliderField({ id: `${prefix}Claim${i}`, label: `${personName(i)} starts Social Security at`, min, max, step: 1, value, format: m => ageText(m / 12), sub: claimHelp(i) })}
       <div class="choices">${quick.map(([m, l]) => `<button type="button" class="choice" data-claim="${i}" data-m="${m}">${l}</button>`).join('')}</div></div>`;
   }
   function renderHome() {
@@ -211,23 +240,21 @@
       <div id="homeCompare"></div>`;
     if ($('#btnStartWizard')) { $('#btnStartWizard').onclick = () => { wizardStep = 0; show('wizard'); }; $('#btnSkipWizard').onclick = () => { plan.settings.setupDone = true; save(); renderHome(); }; }
     // sliders
-    // perUnit: slider steps per typed unit (12 when the slider counts months but people type years)
-    const bind = (id, onVal, labelFn, subFn, perUnit = 1) => {
+    const bind = (id, onVal, labelFn, subFn) => {
       if (!$('#' + id)) return; // price sliders appear once a price range is entered
       const el = $('#' + id), val = $('#' + id + 'Val'), sub = $('#' + id + 'Sub');
       el.addEventListener('input', () => { const v = +el.value; val.textContent = labelFn(v); if (sub && subFn) sub.innerHTML = subFn(v); onVal(v); scheduleResults(); });
       el.addEventListener('change', save);
       val.addEventListener('click', () => {
-        const typed = prompt(perUnit === 12 ? 'Type an age, such as 64 or 64.5:' : 'Type a number:', +(el.value / perUnit).toFixed(2));
-        if (typed == null) return; const v = Calc.clamp(num(String(typed).replace(/[^0-9.]/g, ''), el.value / perUnit) * perUnit, +el.min, +el.max);
+        const typed = prompt('Type a number:', el.value);
+        if (typed == null) return; const v = Calc.clamp(num(String(typed).replace(/[^0-9.]/g, ''), +el.value), +el.min, +el.max);
         el.value = v; el.dispatchEvent(new Event('input')); save();
       });
     };
     bind('sRetire', v => { sc.retireDate = monthsToYM(v); }, retireLabel, v => agesLabel(monthsToYM(v)));
     bind('sSale', v => { sc.salePrice = v; }, money, null);
     bind('sNew', v => { sc.newHomePrice = v; }, money, null);
-    [0, 1].forEach(i => bind('sClaim' + i, m => { sc['claimAge' + i] = m / 12; }, m => ageText(m / 12), null, 12));
-    root.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => { const el = $('#sClaim' + b.dataset.claim); el.value = b.dataset.m; el.dispatchEvent(new Event('input')); save(); });
+    wireClaims(root, 's', scheduleResults);
     $('#retireQuick').addEventListener('click', e => { const b = e.target.closest('.choice'); if (!b) return; $('#sRetire').value = b.dataset.m; $('#sRetire').dispatchEvent(new Event('input')); save(); });
     root.querySelectorAll('[data-sale]').forEach(b => b.onclick = () => { $('#sSale').value = b.dataset.sale; $('#sSale').dispatchEvent(new Event('input')); save(); });
     UI.wireChoices(root, (name, value) => {
@@ -549,6 +576,7 @@
         <p class="help">Log in at <b>ssa.gov/myaccount</b> and copy the monthly amount shown for your <b>full retirement age</b>${fraLabel(i) ? ` (${fraLabel(i)})` : ''}. If you don't have it yet, tap Estimate.</p>
         <div class="row">${UI.moneyInput({ id: `pSS${i}`, label: 'Monthly benefit at full retirement age (0 if none)', value: p.ssMonthlyFRA, askZero: true })}<button type="button" class="btn secondary small" id="pEst${i}" style="margin-top:10px">Estimate from pay</button></div>
         ${UI.moneyInput({ id: `pSSNow${i}`, label: 'Already collecting? Monthly amount received now (0 if not yet)', value: p.ssCollectingMonthly, help: 'If checks are already coming in, enter the current monthly amount here and the app uses it as is.' })}
+        ${ssControl(i, 'p')}
         <h3>Pension (if any)</h3>
         <div class="row">${UI.moneyInput({ id: `pPen${i}`, label: 'Pension per month (0 if none)', value: p.pensionMonthly })}${UI.textInput({ id: `pPenAge${i}`, label: 'Starts at age', value: p.pensionStartAge, inputmode: 'numeric' })}</div>
         <label class="inline-check"><input type="checkbox" id="pPenCola${i}" ${p.pensionCola ? 'checked' : ''}> This pension gets yearly cost-of-living raises (most NJ public and private pensions do not)</label>
@@ -568,6 +596,7 @@
         ${UI.moneyInput({ id: 'sOther', label: 'Anything else per year (helping kids, big purchases, charity)', value: Sp.otherAnnual })}
         <div class="btn-row"><button class="btn" id="usSave">Save</button></div>
       </div>`;
+    wireClaims(root, 'p', null, () => ssDraft(root, 'p'));
     UI.wireMoneyFormatting(root);
     UI.wireChoices(root, (name, value) => { const i = +name.slice(-1); $('#workFields' + i).classList.toggle('hidden', value !== 'yes'); });
     plan.people.forEach((p, i) => {
@@ -575,7 +604,7 @@
         const sal = UI.readMoney(root, 'pSalary' + i);
         if (!sal) { UI.toast('Enter pay per year first'); return; }
         const est = Calc.estimateSSFromSalary(sal);
-        $('#pSS' + i).value = est.toLocaleString('en-US');
+        $('#pSS' + i).value = est.toLocaleString('en-US'); $('#pSS' + i).dispatchEvent(new Event('input', { bubbles: true }));
         UI.toast(`Rough estimate: ${money(est)} a month at full retirement age (assumes about 35 years of similar pay). Replace it with the real number from ssa.gov when you can.`, 7000);
       };
     });
@@ -678,9 +707,9 @@
       save: (r) => { [0, 1].forEach(i => { plan.people[i].name = UI.readText(r, 'wName' + i) || (i ? 'Dad' : 'Mom'); plan.people[i].birthdate = UI.readText(r, 'wBirth' + i); }); } },
     { title: 'Work and pay', body: () => plan.people.map((p, i) => `<h3>${esc(personName(i))}</h3><div class="row">${UI.moneyInput({ id: 'wSal' + i, label: 'Pay per year (0 if not working)', value: p.salary })}${UI.moneyInput({ id: 'wCon' + i, label: 'Saved into 401(k)/IRA per year', value: p.contributionAnnual })}</div>`).join('') + `<p class="help">Include the employer match in the savings number. This only matters for the years before you retire.</p>`,
       save: (r) => { [0, 1].forEach(i => { const p = plan.people[i]; p.salary = UI.readMoney(r, 'wSal' + i); p.contributionAnnual = UI.readMoney(r, 'wCon' + i); p.working = p.salary > 0; }); } },
-    { title: 'Social Security', body: () => `<p class="help">Each of you can see your estimate at <b>ssa.gov/myaccount</b> (free account). Enter the monthly amount at <b>full retirement age</b>. Not sure? Tap Estimate and we will guess from pay; fix it later. You can pick <b>when each of you starts</b> on the Home screen.</p>` + plan.people.map((p, i) => `<div class="row">${UI.moneyInput({ id: 'wSS' + i, label: `${personName(i)}: monthly at full retirement age (0 if none)`, value: p.ssMonthlyFRA, askZero: true })}<button type="button" class="btn secondary small" data-est="${i}" style="margin-top:10px">Estimate</button></div>${UI.moneyInput({ id: 'wSSNow' + i, label: `${personName(i)}: already collecting? Amount per month now (0 if not yet)`, value: p.ssCollectingMonthly })}`).join(''),
+    { title: 'Social Security', body: () => `<p class="help">Each of you can see your estimate at <b>ssa.gov/myaccount</b> (free account). Enter the monthly amount at <b>full retirement age</b>. Not sure? Tap Estimate and we will guess from pay; fix it later. Then slide to pick <b>when each of you starts</b> and see the payment.</p>` + plan.people.map((p, i) => `<div class="row">${UI.moneyInput({ id: 'wSS' + i, label: `${personName(i)}: monthly at full retirement age (0 if none)`, value: p.ssMonthlyFRA, askZero: true })}<button type="button" class="btn secondary small" data-est="${i}" style="margin-top:10px">Estimate</button></div>${UI.moneyInput({ id: 'wSSNow' + i, label: `${personName(i)}: already collecting? Amount per month now (0 if not yet)`, value: p.ssCollectingMonthly })}${ssControl(i, 'w')}`).join(''),
       save: (r) => { [0, 1].forEach(i => { plan.people[i].ssMonthlyFRA = UI.readMoneyOrBlank(r, 'wSS' + i); plan.people[i].ssCollectingMonthly = UI.readMoney(r, 'wSSNow' + i); }); },
-      after: (r) => r.querySelectorAll('[data-est]').forEach(b => b.onclick = () => { const i = +b.dataset.est; const sal = plan.people[i].salary; if (!sal) { UI.toast('No pay entered for ' + personName(i) + ' on the previous step'); return; } $('#wSS' + i, r).value = Calc.estimateSSFromSalary(sal).toLocaleString('en-US'); UI.toast('Rough estimate filled in'); }) },
+      after: (r) => { wireClaims(r, 'w', null, () => ssDraft(r, 'w')); r.querySelectorAll('[data-est]').forEach(b => b.onclick = () => { const i = +b.dataset.est; const sal = plan.people[i].salary; if (!sal) { UI.toast('No pay entered for ' + personName(i) + ' on the previous step'); return; } const box = $('#wSS' + i, r); box.value = Calc.estimateSSFromSalary(sal).toLocaleString('en-US'); box.dispatchEvent(new Event('input', { bubbles: true })); UI.toast('Rough estimate filled in'); }); } },
     { title: 'Pensions', body: () => `<p class="help">Most people do not have one. If either of you does (for example a NJ state, teacher, union or company pension), enter the monthly amount you expect and the age it starts.</p>` + plan.people.map((p, i) => `<div class="row">${UI.moneyInput({ id: 'wPen' + i, label: `${personName(i)}: pension per month`, value: p.pensionMonthly })}${UI.textInput({ id: 'wPenAge' + i, label: 'Starts at age', value: p.pensionStartAge, inputmode: 'numeric' })}</div>`).join(''),
       save: (r) => { [0, 1].forEach(i => { plan.people[i].pensionMonthly = UI.readMoney(r, 'wPen' + i); plan.people[i].pensionStartAge = UI.readNum(r, 'wPenAge' + i, 65); }); } },
     { title: 'Savings and investments', body: () => `<p class="help">Enter today's balance for each. Leave anything at 0 that does not apply. Later, under Our Money, you can list the actual funds so prices update automatically.</p>

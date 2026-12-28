@@ -279,3 +279,4 @@ table.simple td.n, table.simple th.n { text-align: right; font-variant-numeric: 
 .section-title { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 10px; }
 .section-title h2 { margin: 0; }
 @media print { .tabs, .topbar, .btn { display: none !important; } body { padding: 0; } .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; } }
+.payment { display: block; font-size: 1.5em; font-weight: 700; color: var(--text); margin: 4px 0; }
