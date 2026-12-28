@@ -291,6 +291,18 @@ const Calc = (() => {
     return Math.max(own, spousal);
   }
 
+  // Entries that are almost certainly in the wrong box or the wrong unit. Left alone they badly distort the answer.
+  function unlikelyEntries(plan) {
+    const found = [];
+    (plan.people || []).forEach((p, i) => {
+      const added = num(p.contributionAnnual);
+      if (added > R.limits.contributionPerYear || (added > 0 && added > num(p.salary))) found.push({ person: i, field: 'contribution', value: added });
+      const monthly = Math.max(num(p.ssMonthlyFRA), num(p.ssCollectingMonthly));
+      if (monthly > R.limits.ssPerMonth) found.push({ person: i, field: 'socialSecurity', value: monthly });
+    });
+    return found;
+  }
+
   // ---------- The simulation ----------
   // opts.lifestyleAnnual: if given, replaces essentials+travel+dog with a level amount (today's dollars)
   function simulate(plan, scenario, opts = {}) {
@@ -510,8 +522,9 @@ const Calc = (() => {
   }
 
   // quick comparison table: spendable per month for several retirement dates
+  // Offsets count from this month, not from the date currently picked, so 0 really means now
   function compareRetireDates(plan, scenario, offsetsMonths) {
-    const base = scenarioDate(scenario);
+    const today = new Date(), base = new Date(today.getFullYear(), today.getMonth(), 1);
     return offsetsMonths.map(m => {
       const d = addMonths(base, m);
       const sc = Object.assign({}, scenario, { retireDate: d.toISOString().slice(0, 7) });
@@ -529,6 +542,6 @@ const Calc = (() => {
 
   return { num, clamp, parseDate, ageOn, yearsBetween, addMonths, monthLabel, fullRetirementAge, ssFactor, spousalFactor, estimateSSFromSalary,
     federalTax, stateTax, progressiveTax, marginalRate, realtyTransferFee, mansionTax, homeSale, accountValue, bucketize, TAX_BUCKET,
-    scenarioDate, careLevel, simulate, solveSpendable, headline, compareRetireDates, compareValues, healthCostPerson, acaSubsidy, claimAgeUsed, monthlyBenefit };
+    scenarioDate, careLevel, simulate, solveSpendable, headline, compareRetireDates, compareValues, healthCostPerson, acaSubsidy, claimAgeUsed, monthlyBenefit, unlikelyEntries };
 })();
 if (typeof module !== 'undefined') module.exports = Calc;

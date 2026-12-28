@@ -119,6 +119,9 @@ const RULES = {
              99: 6.8, 100: 6.4, 101: 6.0, 102: 5.6, 103: 5.2, 104: 4.9, 105: 4.6 }
   },
 
+  // Above these, an entry is treated as a likely mistake (total balance typed as a yearly amount, yearly typed as monthly)
+  limits: { contributionPerYear: 100000, ssPerMonth: 6000 },
+
   // Planning assumptions ("How careful" setting picks one)
   careLevels: {
     careful:  { label: 'Very careful', returnPct: 4.5, inflationPct: 3.0, planToAge: 97, cushionPct: 0.15 },

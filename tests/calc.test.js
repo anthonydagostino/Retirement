@@ -101,3 +101,13 @@ near(Calc.claimAgeUsed(ssPlan, working, 0), 66, 0.1, 'waits until work stops');
 const first = Calc.simulate(ssPlan, ssSc).rows.find(r => r.ssEach[0] > 0);
 assert.ok(first.ageStart[0] + 1 > 64.5 && first.ageStart[0] < 64.5, 'checks begin in the year of the chosen age');
 console.log('Social Security start tests passed');
+
+// Entries in the wrong box, and "now" in the comparison table
+const badPlan = (o) => ({ ...ssPlan, people: [{ ...ssPlan.people[0], salary: 80000, ...o }, ssPlan.people[1]] });
+assert.strictEqual(Calc.unlikelyEntries(badPlan({ contributionAnnual: 20000 })).length, 0, 'normal contributions pass');
+assert.strictEqual(Calc.unlikelyEntries(badPlan({ contributionAnnual: 700000 }))[0].field, 'contribution', 'a total balance is caught');
+assert.strictEqual(Calc.unlikelyEntries(badPlan({ contributionAnnual: 90000 }))[0].field, 'contribution', 'more than the pay is caught');
+assert.strictEqual(Calc.unlikelyEntries(badPlan({ ssMonthlyFRA: 24000 }))[0].field, 'socialSecurity', 'yearly Social Security is caught');
+const nowRow = Calc.compareRetireDates(ssPlan, { ...ssSc, retireDate: `${yr + 5}-01` }, [0])[0];
+near(nowRow.monthly, Calc.solveSpendable(ssPlan, ssSc).annual / 12, 1, '"Now" means today whatever date is picked');
+console.log('Entry check tests passed');
