@@ -86,3 +86,18 @@ assert.strictEqual(Calc.simulate({ ...plan, spending: { ...plan.spending, carPri
 const twoCars = { ...carPlan, spending: { ...carPlan.spending, carCount: 2 } };
 near(Calc.simulate(twoCars, sc).rows[5].car, 2 * carRow.car, 1, 'two cars cost twice as much');
 console.log('Car tests passed');
+
+// Choosing when Social Security starts: any month from 62 to 70
+const yr = new Date().getFullYear();
+const ssPlan = { ...plan, people: [{ name: 'A', birthdate: `${yr - 61}-01-10`, ssMonthlyFRA: 2000 }, { name: 'B', birthdate: `${yr - 63}-01-10`, ssMonthlyFRA: 1000 }] };
+const nowYM = new Date().toISOString().slice(0, 7), ssSc = { ...sc, retireDate: nowYM, claimAge0: 64.5, claimAge1: 62 };
+assert.strictEqual(Calc.claimAgeUsed(ssPlan, ssSc, 0), 64.5, 'part-year ages are kept');
+assert.ok(Calc.claimAgeUsed(ssPlan, ssSc, 1) >= 63, 'cannot start at an age already past');
+near(Calc.monthlyBenefit(ssPlan, 0, 64.5), 2000 * (1 - 30 * 5 / 900), 0.01, '30 months early');
+near(Calc.monthlyBenefit(ssPlan, 0, 70), 2480, 0.01, '124% at 70');
+near(Calc.monthlyBenefit({ ...ssPlan, people: [ssPlan.people[1], ssPlan.people[0]] }, 0, 67), 1000, 0.01, 'spousal top-up never lowers the check');
+const working = { ...ssSc, retireDate: `${yr + 5}-01`, claimAge0: 62 };
+near(Calc.claimAgeUsed(ssPlan, working, 0), 66, 0.1, 'waits until work stops');
+const first = Calc.simulate(ssPlan, ssSc).rows.find(r => r.ssEach[0] > 0);
+assert.ok(first.ageStart[0] + 1 > 64.5 && first.ageStart[0] < 64.5, 'checks begin in the year of the chosen age');
+console.log('Social Security start tests passed');

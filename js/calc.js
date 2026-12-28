@@ -269,6 +269,28 @@ const Calc = (() => {
     return Math.max(0, benchmarkTotal - cap);
   }
 
+  // The age Social Security really starts: the chosen age, unless that is already past or they are still working
+  function claimAgeUsed(plan, scenario, i) {
+    const p = (plan.people || [])[i] || {};
+    const birth = parseDate(p.birthdate);
+    const fra = fullRetirementAge(birth ? birth.getFullYear() : 1962);
+    const ageNow = ageOn(p.birthdate, new Date()), ageAtStop = ageOn(p.birthdate, scenarioDate(scenario));
+    let c = clamp(num(scenario['claimAge' + i], num(p.ssClaimAge, 67)), 62, 70);
+    if (ageAtStop >= 70) return 70; // already 70: nothing to gain by waiting
+    if (ageNow > c) c = Math.min(70, ageNow); // cannot start in the past
+    const stopAge = ageAtStop + num(p.keepWorkingYears, 0);
+    if (c < fra && stopAge > c) c = Math.min(fra, stopAge); // can't really collect early while still working full time
+    return c;
+  }
+  // Monthly check in today's dollars for a starting age, including the spousal top-up once the other spouse has started
+  function monthlyBenefit(plan, i, claim, otherStarted = true) {
+    const people = plan.people || [], p = people[i] || {}, other = people[1 - i];
+    const birth = parseDate(p.birthdate), year = birth ? birth.getFullYear() : 1962;
+    const own = num(p.ssMonthlyFRA, 0) * ssFactor(year, claim);
+    const spousal = other && otherStarted ? 0.5 * num(other.ssMonthlyFRA, 0) * spousalFactor(year, claim) : 0;
+    return Math.max(own, spousal);
+  }
+
   // ---------- The simulation ----------
   // opts.lifestyleAnnual: if given, replaces essentials+travel+dog with a level amount (today's dollars)
   function simulate(plan, scenario, opts = {}) {
@@ -338,15 +360,7 @@ const Calc = (() => {
 
       // --- guaranteed income ---
       let ss = 0, ssEach = [0, 0], pension = 0, pensionEach = [0, 0], wages = 0;
-      const claimAges = people.map((p, i) => {
-        const fra = fullRetirementAge(birthYears[i]);
-        let c = num(scenario['claimAge' + i], num(p.ssClaimAge, 67));
-        c = clamp(c, 62, 70);
-        if (ages0[i] >= 70) c = 70; // already 70: nothing to gain by waiting
-        const stopAge = ages0[i] + num(p.keepWorkingYears, 0);
-        if (c < fra && stopAge > c) c = Math.min(fra, stopAge); // can't really collect early while still working full time
-        return c;
-      });
+      const claimAges = people.map((p, i) => claimAgeUsed(plan, scenario, i));
       people.forEach((p, i) => {
         const pia = num(p.ssMonthlyFRA, 0);
         const collecting = num(p.ssCollectingMonthly, 0);
@@ -356,15 +370,9 @@ const Calc = (() => {
           const annual = collecting * 12 * f; // already receiving: just add the yearly raises
           ss += annual; ssEach[i] = annual;
         } else if (share > 0 && pia >= 0) {
-          let monthly = pia * ssFactor(birthYears[i], claim);
-          // spousal top-up: up to half of the other spouse's full benefit
           const j = 1 - i, other = people[j];
-          if (other) {
-            const otherPIA = num(other.ssMonthlyFRA, 0);
-            const otherClaimed = num(other.ssCollectingMonthly, 0) > 0 || ageStart[j] + 1 - claimAges[j] > 0;
-            const spousal = 0.5 * otherPIA * spousalFactor(birthYears[i], claim);
-            if (otherClaimed && spousal > monthly) monthly = spousal;
-          }
+          const otherStarted = !!other && (num(other.ssCollectingMonthly, 0) > 0 || ageStart[j] + 1 - claimAges[j] > 0);
+          const monthly = monthlyBenefit(plan, i, claim, otherStarted);
           const annual = monthly * 12 * f * share;
           ss += annual; ssEach[i] = annual;
         }
@@ -521,6 +529,6 @@ const Calc = (() => {
 
   return { num, clamp, parseDate, ageOn, yearsBetween, addMonths, monthLabel, fullRetirementAge, ssFactor, spousalFactor, estimateSSFromSalary,
     federalTax, stateTax, progressiveTax, marginalRate, realtyTransferFee, mansionTax, homeSale, accountValue, bucketize, TAX_BUCKET,
-    scenarioDate, careLevel, simulate, solveSpendable, headline, compareRetireDates, compareValues, healthCostPerson, acaSubsidy };
+    scenarioDate, careLevel, simulate, solveSpendable, headline, compareRetireDates, compareValues, healthCostPerson, acaSubsidy, claimAgeUsed, monthlyBenefit };
 })();
 if (typeof module !== 'undefined') module.exports = Calc;

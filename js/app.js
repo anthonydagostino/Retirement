@@ -150,12 +150,33 @@
   }
   function fraLabel(i) { const d = Calc.parseDate(plan.people[i].birthdate); if (!d) return ''; const f = Calc.fullRetirementAge(d.getFullYear()); const y = Math.floor(f), mo = Math.round((f - y) * 12); return mo ? `${y} and ${mo} months` : `${y}`; }
 
-  function ssControl(i, claimOpts) {
+  // Starting ages are kept in whole months so any month from 62 to 70 can be picked
+  const ageText = (age) => { const m = Math.round(age * 12), y = Math.floor(m / 12), r = m % 12; return r ? `${y} and ${r} month${r === 1 ? '' : 's'}` : `${y}`; };
+  function claimRange(i) {
+    const age = Calc.ageOn(plan.people[i].birthdate, new Date());
+    return [Math.min(840, Math.max(744, Math.ceil(num(age) * 12))), 840];
+  }
+  function claimHelp(i) {
+    const p = plan.people[i], sc = plan.scenario, name = esc(personName(i));
+    const chosen = num(sc['claimAge' + i], 67), used = Calc.claimAgeUsed(plan, sc, i), moved = used - chosen > 0.06;
+    const birth = Calc.parseDate(p.birthdate);
+    const parts = [];
+    if (moved) parts.push(`${name} would still be working at ${ageText(chosen)}, so the plan starts it at <b>${ageText(used)}</b>.`);
+    if (birth) parts.push(`Checks start around ${dateLong(Calc.addMonths(birth, Math.round(used * 12)))}.`);
+    const amount = Calc.monthlyBenefit(plan, i, used);
+    parts.push(amount > 0 ? `About <b>${money(amount)}</b> a month in today's dollars.` : `Add ${name}'s Social Security amount under About Us to see the check.`);
+    return parts.join(' ');
+  }
+  function ssControl(i) {
     const p = plan.people[i], sc = plan.scenario;
     const age = Calc.ageOn(p.birthdate, new Date());
     if (num(p.ssCollectingMonthly) > 0) return `<div class="field"><span class="label">${esc(personName(i))}'s Social Security</span><p class="help">Already collecting ${money(p.ssCollectingMonthly)} a month. Yearly raises are added automatically.</p></div>`;
     if (age >= 70) return `<div class="field"><span class="label">${esc(personName(i))}'s Social Security</span><div class="notice warn" style="margin:0">${esc(personName(i))} is already 70. The benefit stops growing at 70, so it should be started right away if it has not been. Enter the monthly amount under About Us once it starts.</div></div>`;
-    return `<div class="field"><span class="label">${esc(personName(i))} starts Social Security at</span><p class="help">Full retirement age: ${fraLabel(i) || 'add birthday'}${Number.isFinite(age) ? ` · now ${ageStr(age)}` : ''}</p>${UI.choices({ name: 'claimAge' + i, value: sc['claimAge' + i], options: claimOpts.filter(o => o.value >= Math.floor(age || 0) || o.value === 70) })}</div>`;
+    const [min, max] = claimRange(i), full = Calc.fullRetirementAge((Calc.parseDate(p.birthdate) || new Date(1962, 0, 1)).getFullYear());
+    const value = Calc.clamp(Math.round(num(sc['claimAge' + i], 67) * 12), min, max);
+    const quick = [[744, '62'], [780, '65'], [Math.round(full * 12), `${ageText(full)} (full)`], [840, '70']].filter(([m]) => m >= min);
+    return `<div style="margin-bottom:18px">${UI.sliderField({ id: 'sClaim' + i, label: `${personName(i)} starts Social Security at`, min, max, step: 1, value, format: m => ageText(m / 12), sub: claimHelp(i) })}
+      <div class="choices">${quick.map(([m, l]) => `<button type="button" class="choice" data-claim="${i}" data-m="${m}">${l}</button>`).join('')}</div></div>`;
   }
   function renderHome() {
     const root = $('#screen-home');
@@ -165,7 +186,6 @@
     const nMin = Math.max(50000, num(NH.priceLow) - 100000), nMax = num(NH.priceHigh) + 150000;
     sc.salePrice = hasSale ? Calc.clamp(num(sc.salePrice, H.saleGuess), sMin, sMax) : null;
     sc.newHomePrice = hasNew ? Calc.clamp(num(sc.newHomePrice, midpoint(NH.priceLow, NH.priceHigh)), nMin, nMax) : null;
-    const claimOpts = [62, 65, 67, 70].map(a => ({ value: a, label: String(a) }));
     root.innerHTML = `
       ${plan.settings.setupDone ? '' : `<div class="card good"><h2>Welcome!</h2><p>This planner shows how much you could spend each month if you retire today or on any date you pick. It takes about 10 minutes to set up, and you can change anything later.</p>
         <button class="btn" id="btnStartWizard">Set up our plan (step by step)</button><div class="btn-row"><button class="btn ghost" id="btnSkipWizard">I'll fill things in myself</button></div></div>`}
@@ -186,31 +206,33 @@
         ${hasNew ? UI.sliderField({ id: 'sNew', label: 'New home costs', min: nMin, max: nMax, step: 5000, value: sc.newHomePrice, format: money }) : ''}
         </div>
         <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-        <div class="grid-2">${[0, 1].map(i => ssControl(i, claimOpts)).join('')}</div>
+        <div class="grid-2">${[0, 1].map(i => ssControl(i)).join('')}</div>
       </div>
       <div id="homeCompare"></div>`;
     if ($('#btnStartWizard')) { $('#btnStartWizard').onclick = () => { wizardStep = 0; show('wizard'); }; $('#btnSkipWizard').onclick = () => { plan.settings.setupDone = true; save(); renderHome(); }; }
     // sliders
-    const bind = (id, onVal, labelFn, subFn) => {
+    // perUnit: slider steps per typed unit (12 when the slider counts months but people type years)
+    const bind = (id, onVal, labelFn, subFn, perUnit = 1) => {
       if (!$('#' + id)) return; // price sliders appear once a price range is entered
       const el = $('#' + id), val = $('#' + id + 'Val'), sub = $('#' + id + 'Sub');
       el.addEventListener('input', () => { const v = +el.value; val.textContent = labelFn(v); if (sub && subFn) sub.innerHTML = subFn(v); onVal(v); scheduleResults(); });
       el.addEventListener('change', save);
       val.addEventListener('click', () => {
-        const typed = prompt('Type a number:', el.value);
-        if (typed == null) return; const v = Calc.clamp(num(String(typed).replace(/[^0-9.]/g, ''), +el.value), +el.min, +el.max);
+        const typed = prompt(perUnit === 12 ? 'Type an age, such as 64 or 64.5:' : 'Type a number:', +(el.value / perUnit).toFixed(2));
+        if (typed == null) return; const v = Calc.clamp(num(String(typed).replace(/[^0-9.]/g, ''), el.value / perUnit) * perUnit, +el.min, +el.max);
         el.value = v; el.dispatchEvent(new Event('input')); save();
       });
     };
     bind('sRetire', v => { sc.retireDate = monthsToYM(v); }, retireLabel, v => agesLabel(monthsToYM(v)));
     bind('sSale', v => { sc.salePrice = v; }, money, null);
     bind('sNew', v => { sc.newHomePrice = v; }, money, null);
+    [0, 1].forEach(i => bind('sClaim' + i, m => { sc['claimAge' + i] = m / 12; }, m => ageText(m / 12), null, 12));
+    root.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => { const el = $('#sClaim' + b.dataset.claim); el.value = b.dataset.m; el.dispatchEvent(new Event('input')); save(); });
     $('#retireQuick').addEventListener('click', e => { const b = e.target.closest('.choice'); if (!b) return; $('#sRetire').value = b.dataset.m; $('#sRetire').dispatchEvent(new Event('input')); save(); });
     root.querySelectorAll('[data-sale]').forEach(b => b.onclick = () => { $('#sSale').value = b.dataset.sale; $('#sSale').dispatchEvent(new Event('input')); save(); });
     UI.wireChoices(root, (name, value) => {
       if (name === 'sellHouse') { sc.sellHouse = value === 'yes'; save(); renderHome(); return; } // staying and selling need different answers
       else if (name === 'state') sc.state = value;
-      else if (name === 'claimAge0' || name === 'claimAge1') sc[name] = +value;
       save(); scheduleResults();
     });
     renderHomeResults();
@@ -221,6 +243,7 @@
     const out = $('#homeResults'); if (!out) return;
     const sc = plan.scenario;
     const missing = missingItems(), extras = blankExtras();
+    [0, 1].forEach(i => { const el = $(`#sClaim${i}Sub`); if (el) el.innerHTML = claimHelp(i); }); // also changes with the retirement date
     const wireGo = () => out.querySelectorAll('[data-go]').forEach(el => el.onclick = () => show(el.dataset.go));
     if (missing.length) {
       out.innerHTML = `<div class="card warn"><h2>Still needed</h2><p>Fill these in to see how much you could spend each month. Tap one to go to it.</p>${todoList(missing)}
@@ -240,10 +263,10 @@
     const y = h.year1;
     const incomeRows = [];
     plan.people.forEach((p, i) => {
-      const claim = ages[i] >= 70 ? 70 : num(sc['claimAge' + i], 67);
+      const claim = Calc.claimAgeUsed(plan, sc, i);
       const startsIn = Math.max(0, claim - ages[i]);
       if (y.ssEach[i] > 0) incomeRows.push([`${personName(i)}'s Social Security`, y.ssEach[i] / 12]);
-      else if (num(p.ssMonthlyFRA) > 0) incomeRows.push([`${personName(i)}'s Social Security (starts at ${claim}, in about ${Math.ceil(startsIn)} yr${Math.ceil(startsIn) === 1 ? '' : 's'})`, 0]);
+      else if (num(p.ssMonthlyFRA) > 0) incomeRows.push([`${personName(i)}'s Social Security (starts at ${ageText(claim)}, in about ${Math.ceil(startsIn)} yr${Math.ceil(startsIn) === 1 ? '' : 's'})`, 0]);
       if (y.pensionEach[i] > 0) incomeRows.push([`${personName(i)}'s pension`, y.pensionEach[i] / 12]);
     });
     if (y.wages > 0) incomeRows.push(['Pay from still working', y.wages / 12]);
@@ -325,8 +348,17 @@
     const states = Calc.compareValues(plan, sc, 'state', ['NJ', 'SC', 'FL']);
     const prices = sc.sellHouse !== false ? Calc.compareValues(plan, sc, 'salePrice', [...new Set([plan.house.saleLow, plan.house.saleGuess, plan.house.saleHigh, sc.salePrice])].sort((a, b) => a - b)) : [];
     const row = (k, v, hi) => `<div class="mrow"><span class="k">${esc(k)}</span><span class="v ${hi ? 'pos' : ''}">${money(v)} / mo</span></div>`;
+    // starting ages worth comparing, skipping any that are past or not possible while still working
+    const claims = [0, 1].map(i => {
+      const p = plan.people[i];
+      if (num(p.ssCollectingMonthly) > 0 || Calc.ageOn(p.birthdate, new Date()) >= 70) return '';
+      const key = 'claimAge' + i, now = Math.round(Calc.claimAgeUsed(plan, sc, i) * 12) / 12;
+      const values = [...new Set([62, 65, 67, 70, now])].sort((a, b) => a - b).filter(v => v === now || Math.abs(Calc.claimAgeUsed(plan, { ...sc, [key]: v }, i) - v) < 0.01);
+      return `<h3 style="margin-top:16px">If ${esc(personName(i))} starts Social Security at...</h3>${Calc.compareValues(plan, sc, key, values).map(c => row(ageText(c.value), c.monthly, c.value === now)).join('')}`;
+    });
     box.innerHTML = `<div class="card"><h2>What changes the answer most</h2>
       <h3>If you stop working...</h3>${dates.map(d => row(d.months === 0 ? 'Now' : 'In ' + d.months / 12 + (d.months === 12 ? ' year' : ' years') + ' (' + dateShort(d.date) + ')', d.monthly, d.months === scenarioMonths())).join('')}
+      ${claims.join('')}
       <h3 style="margin-top:16px">If you live in...</h3>${states.map(s => row(RULES.states[s.value].name, s.monthly, s.value === sc.state)).join('')}
       ${prices.length ? `<h3 style="margin-top:16px">If the house sells for...</h3>${prices.map(p => row(money(p.value), p.monthly, p.value === sc.salePrice)).join('')}` : ''}
       <p class="tiny" style="margin-top:10px">Each line keeps everything else the same as your current choices. The highlighted line is what you have selected now.</p></div>`;
@@ -646,7 +678,7 @@
       save: (r) => { [0, 1].forEach(i => { plan.people[i].name = UI.readText(r, 'wName' + i) || (i ? 'Dad' : 'Mom'); plan.people[i].birthdate = UI.readText(r, 'wBirth' + i); }); } },
     { title: 'Work and pay', body: () => plan.people.map((p, i) => `<h3>${esc(personName(i))}</h3><div class="row">${UI.moneyInput({ id: 'wSal' + i, label: 'Pay per year (0 if not working)', value: p.salary })}${UI.moneyInput({ id: 'wCon' + i, label: 'Saved into 401(k)/IRA per year', value: p.contributionAnnual })}</div>`).join('') + `<p class="help">Include the employer match in the savings number. This only matters for the years before you retire.</p>`,
       save: (r) => { [0, 1].forEach(i => { const p = plan.people[i]; p.salary = UI.readMoney(r, 'wSal' + i); p.contributionAnnual = UI.readMoney(r, 'wCon' + i); p.working = p.salary > 0; }); } },
-    { title: 'Social Security', body: () => `<p class="help">Each of you can see your estimate at <b>ssa.gov/myaccount</b> (free account). Enter the monthly amount at <b>full retirement age</b>. Not sure? Tap Estimate and we will guess from pay; fix it later.</p>` + plan.people.map((p, i) => `<div class="row">${UI.moneyInput({ id: 'wSS' + i, label: `${personName(i)}: monthly at full retirement age (0 if none)`, value: p.ssMonthlyFRA, askZero: true })}<button type="button" class="btn secondary small" data-est="${i}" style="margin-top:10px">Estimate</button></div>${UI.moneyInput({ id: 'wSSNow' + i, label: `${personName(i)}: already collecting? Amount per month now (0 if not yet)`, value: p.ssCollectingMonthly })}`).join(''),
+    { title: 'Social Security', body: () => `<p class="help">Each of you can see your estimate at <b>ssa.gov/myaccount</b> (free account). Enter the monthly amount at <b>full retirement age</b>. Not sure? Tap Estimate and we will guess from pay; fix it later. You can pick <b>when each of you starts</b> on the Home screen.</p>` + plan.people.map((p, i) => `<div class="row">${UI.moneyInput({ id: 'wSS' + i, label: `${personName(i)}: monthly at full retirement age (0 if none)`, value: p.ssMonthlyFRA, askZero: true })}<button type="button" class="btn secondary small" data-est="${i}" style="margin-top:10px">Estimate</button></div>${UI.moneyInput({ id: 'wSSNow' + i, label: `${personName(i)}: already collecting? Amount per month now (0 if not yet)`, value: p.ssCollectingMonthly })}`).join(''),
       save: (r) => { [0, 1].forEach(i => { plan.people[i].ssMonthlyFRA = UI.readMoneyOrBlank(r, 'wSS' + i); plan.people[i].ssCollectingMonthly = UI.readMoney(r, 'wSSNow' + i); }); },
       after: (r) => r.querySelectorAll('[data-est]').forEach(b => b.onclick = () => { const i = +b.dataset.est; const sal = plan.people[i].salary; if (!sal) { UI.toast('No pay entered for ' + personName(i) + ' on the previous step'); return; } $('#wSS' + i, r).value = Calc.estimateSSFromSalary(sal).toLocaleString('en-US'); UI.toast('Rough estimate filled in'); }) },
     { title: 'Pensions', body: () => `<p class="help">Most people do not have one. If either of you does (for example a NJ state, teacher, union or company pension), enter the monthly amount you expect and the age it starts.</p>` + plan.people.map((p, i) => `<div class="row">${UI.moneyInput({ id: 'wPen' + i, label: `${personName(i)}: pension per month`, value: p.pensionMonthly })}${UI.textInput({ id: 'wPenAge' + i, label: 'Starts at age', value: p.pensionStartAge, inputmode: 'numeric' })}</div>`).join(''),
