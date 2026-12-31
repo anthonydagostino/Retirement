@@ -101,7 +101,7 @@
    "currency": "USD",
    "name": "State Street SPDR Dow Jones Industrial Average ETF Trust",
    "prevClose": 497.12,
-   "price": 498.82,
+   "price": 498.8,
    "type": "ETF"
   },
   "DIS": {
@@ -113,87 +113,87 @@
    "type": "EQUITY"
   },
   "FBALX": {
-   "asOf": 1798635986,
+   "asOf": 1798678906,
    "currency": "USD",
    "name": "Fidelity Balanced",
    "prevClose": 30.79,
-   "price": 30.99,
+   "price": 30.83,
    "type": "MUTUALFUND"
   },
   "FCNTX": {
-   "asOf": 1798635988,
+   "asOf": 1798678910,
    "currency": "USD",
    "name": "Fidelity Contrafund",
    "prevClose": 24.13,
-   "price": 24.36,
+   "price": 24.15,
    "type": "MUTUALFUND"
   },
   "FFFEX": {
-   "asOf": 1798635992,
+   "asOf": 1798678915,
    "currency": "USD",
    "name": "Fidelity Freedom 2030",
    "prevClose": 19.85,
-   "price": 19.91,
+   "price": 18.93,
    "type": "MUTUALFUND"
   },
   "FFTHX": {
-   "asOf": 1798635993,
+   "asOf": 1798678916,
    "currency": "USD",
    "name": "Fidelity Freedom 2035",
    "prevClose": 18.11,
-   "price": 18.19,
+   "price": 17.39,
    "type": "MUTUALFUND"
   },
   "FFTWX": {
-   "asOf": 1798635993,
+   "asOf": 1798678916,
    "currency": "USD",
    "name": "Fidelity Freedom 2025",
    "prevClose": 15.07,
-   "price": 15.11,
+   "price": 14.18,
    "type": "MUTUALFUND"
   },
   "FIHFX": {
-   "asOf": 1798635996,
+   "asOf": 1798678921,
    "currency": "USD",
    "name": "Fidelity Freedom Index 2035 Investor",
    "prevClose": 27.74,
-   "price": 27.86,
+   "price": 27.11,
    "type": "MUTUALFUND"
   },
   "FPIFX": {
-   "asOf": 1798636006,
+   "asOf": 1798678939,
    "currency": "USD",
    "name": "Fidelity Freedom Index 2020 Investor",
    "prevClose": 17.24,
-   "price": 17.27,
+   "price": 16.3,
    "type": "MUTUALFUND"
   },
   "FSKAX": {
-   "asOf": 1798636011,
+   "asOf": 1798678947,
    "currency": "USD",
    "name": "Fidelity Total Market Index",
    "prevClose": 199.96,
-   "price": 201.99,
+   "price": 200.26,
    "type": "MUTUALFUND"
   },
   "FTIHX": {
-   "asOf": 1798636012,
+   "asOf": 1798678949,
    "currency": "USD",
    "name": "Fidelity Total International Index",
    "prevClose": 17.86,
-   "price": 17.98,
+   "price": 17.9,
    "type": "MUTUALFUND"
   },
   "FXAIX": {
-   "asOf": 1798636013,
+   "asOf": 1798678949,
    "currency": "USD",
    "name": "Fidelity 500 Index",
    "prevClose": 254.07,
-   "price": 256.72,
+   "price": 254.57,
    "type": "MUTUALFUND"
   },
   "FXNAX": {
-   "asOf": 1798636013,
+   "asOf": 1798678949,
    "currency": "USD",
    "name": "Fidelity U.S. Bond Index",
    "prevClose": 10.1,
@@ -201,11 +201,11 @@
    "type": "MUTUALFUND"
   },
   "FZROX": {
-   "asOf": 1798636013,
+   "asOf": 1798678949,
    "currency": "USD",
    "name": "Fidelity ZERO Total Market Index",
    "prevClose": 25.32,
-   "price": 25.57,
+   "price": 25.35,
    "type": "MUTUALFUND"
   },
   "GLD": {
@@ -213,7 +213,7 @@
    "currency": "USD",
    "name": "SPDR Gold Shares",
    "prevClose": 329.68,
-   "price": 322.25,
+   "price": 322.23,
    "type": "ETF"
   },
   "GOOGL": {
@@ -397,11 +397,11 @@
    "currency": "USD",
    "name": "State Street SPDR S&P 500 ETF Trust",
    "prevClose": 728.7,
-   "price": 729.74,
+   "price": 729.61,
    "type": "ETF"
   },
   "SWAGX": {
-   "asOf": 1798636098,
+   "asOf": 1798679084,
    "currency": "USD",
    "name": "Schwab US Aggregate Bond Index",
    "prevClose": 8.61,
@@ -409,19 +409,19 @@
    "type": "MUTUALFUND"
   },
   "SWPPX": {
-   "asOf": 1798636098,
+   "asOf": 1798679084,
    "currency": "USD",
    "name": "Schwab S&P 500 Index",
    "prevClose": 18.73,
-   "price": 18.93,
+   "price": 18.77,
    "type": "MUTUALFUND"
   },
   "SWTSX": {
-   "asOf": 1798636098,
+   "asOf": 1798679084,
    "currency": "USD",
    "name": "Schwab Total Stock Market Index",
    "prevClose": 17.52,
-   "price": 17.7,
+   "price": 17.55,
    "type": "MUTUALFUND"
   },
   "T": {
@@ -457,15 +457,15 @@
    "type": "EQUITY"
   },
   "VBIAX": {
-   "asOf": 1798636103,
+   "asOf": 1798679089,
    "currency": "USD",
    "name": "Vanguard Balanced Index Adm",
    "prevClose": 53.03,
-   "price": 50.41,
+   "price": 50.15,
    "type": "MUTUALFUND"
   },
   "VBTLX": {
-   "asOf": 1798636103,
+   "asOf": 1798679089,
    "currency": "USD",
    "name": "Vanguard Total Bond Market Index Adm",
    "prevClose": 9.33,
@@ -473,11 +473,11 @@
    "type": "MUTUALFUND"
   },
   "VFIAX": {
-   "asOf": 1798636104,
+   "asOf": 1798679090,
    "currency": "USD",
    "name": "Vanguard 500 Index Admiral",
    "prevClose": 675.01,
-   "price": 682.05,
+   "price": 676.33,
    "type": "MUTUALFUND"
   },
   "VOO": {
@@ -485,15 +485,15 @@
    "currency": "USD",
    "name": "Vanguard S&P 500 ETF",
    "prevClose": 669.94,
-   "price": 671.0,
+   "price": 670.86,
    "type": "ETF"
   },
   "VTHRX": {
-   "asOf": 1798636105,
+   "asOf": 1798679091,
    "currency": "USD",
    "name": "Vanguard Target Retirement 2030 Inv",
    "prevClose": 44.21,
-   "price": 41.76,
+   "price": 41.6,
    "type": "MUTUALFUND"
   },
   "VTI": {
@@ -505,19 +505,19 @@
    "type": "ETF"
   },
   "VTIAX": {
-   "asOf": 1798636105,
+   "asOf": 1798679091,
    "currency": "USD",
    "name": "Vanguard Total Intl Stock Index Admiral",
    "prevClose": 41.57,
-   "price": 41.82,
+   "price": 41.65,
    "type": "MUTUALFUND"
   },
   "VTINX": {
-   "asOf": 1798636105,
+   "asOf": 1798679091,
    "currency": "USD",
    "name": "Vanguard Target Retirement Income Inv",
    "prevClose": 13.96,
-   "price": 13.29,
+   "price": 13.26,
    "type": "MUTUALFUND"
   },
   "VTIP": {
@@ -529,43 +529,43 @@
    "type": "ETF"
   },
   "VTSAX": {
-   "asOf": 1798636105,
+   "asOf": 1798679091,
    "currency": "USD",
    "name": "Vanguard MStar Total Stk Mkt Idx Admiral",
    "prevClose": 174.84,
-   "price": 176.59,
+   "price": 175.1,
    "type": "MUTUALFUND"
   },
   "VTTHX": {
-   "asOf": 1798636105,
+   "asOf": 1798679091,
    "currency": "USD",
    "name": "Vanguard Target Retirement 2035 Inv",
    "prevClose": 28.75,
-   "price": 27.81,
+   "price": 27.68,
    "type": "MUTUALFUND"
   },
   "VTTVX": {
-   "asOf": 1798636105,
+   "asOf": 1798679091,
    "currency": "USD",
    "name": "Vanguard Target Retirement 2025 Inv",
    "prevClose": 20.72,
-   "price": 18.67,
+   "price": 18.62,
    "type": "MUTUALFUND"
   },
   "VWELX": {
-   "asOf": 1798636105,
+   "asOf": 1798679091,
    "currency": "USD",
    "name": "Vanguard Wellington Inv",
    "prevClose": 45.77,
-   "price": 41.66,
+   "price": 41.44,
    "type": "MUTUALFUND"
   },
   "VWINX": {
-   "asOf": 1798636105,
+   "asOf": 1798679092,
    "currency": "USD",
    "name": "Vanguard Wellesley Income Inv",
    "prevClose": 23.98,
-   "price": 24.09,
+   "price": 24.01,
    "type": "MUTUALFUND"
   },
   "VXUS": {
@@ -610,5 +610,5 @@
   }
  },
  "source": "yfinance",
- "updated": 1798665869
+ "updated": 1798689293
 }
